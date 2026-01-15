@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wielka Kambodżańska Wyprawa 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Cinzel:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        header: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                        history: ['Cinzel', 'serif'],
+                        hand: ['Patrick Hand', 'cursive'],
+                    },
+                    colors: {
+                        'jungle-dark': '#0f291e',
+                        'jungle-green': '#2d6a4f',
+                        'sunset-orange': '#e76f51',
+                        'ocean-blue': '#264653',
+                        'parchment': '#fdfbf7',
+                        'gold': '#d4a373',
+                        'spicy-red': '#c1121f',
+                        'royal-purple': '#7b2cbf',
+                        'blood-red': '#780000'
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Nunito', sans-serif; background-color: #fdf6e3; background-image: url('https://www.transparenttextures.com/patterns/cubes.png'); }
+        h1, h2, h3, h4, .font-header { font-family: 'Fredoka', sans-serif; }
+        
+        .card-hover { transition: all 0.3s ease; cursor: pointer; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        
+        /* Modal Styles */
+        .modal {
+            opacity: 0; visibility: hidden; transition: opacity 0.3s ease;
+            position: fixed; inset: 0; z-index: 50; overflow-y: auto;
+            background-color: rgba(26, 74, 56, 0.98);
+        }
+        .modal.active { opacity: 1; visibility: visible; }
+        
+        /* Timeline specific styles */
+        .history-dot {
+            width: 20px; height: 20px; background: #e76f51; border-radius: 50%; border: 4px solid white;
+            position: absolute; left: -10px; top: 0;
+        }
+        .history-line {
+            border-left: 4px dashed #e9c46a; margin-left: 20px; padding-left: 30px; padding-bottom: 40px; position: relative;
+        }
+
+        .paper-bg {
+            background-color: #fffcf5;
+            background-image: linear-gradient(#e5e5e5 1px, transparent 1px);
+            background-size: 100% 2em;
+            line-height: 2em;
+        }
+
+        .timeline-line { 
+            position: absolute; left: 50%; transform: translateX(-50%); 
+            top: 20px; bottom: 20px; width: 4px; 
+            background: #e9c46a; z-index: 0; 
+        }
+
+        /* PARENT ZONE SLIDER */
+        .parent-zone-panel {
+            position: fixed; top: 0; right: 0; bottom: 0;
+            width: 100%; max-width: 600px;
+            background: #1a202c; color: #e2e8f0;
+            transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 60; box-shadow: -10px 0 25px rgba(0,0,0,0.5);
+            overflow-y: auto; border-left: 4px solid #d4a373;
+        }
+        .parent-zone-active .parent-zone-panel { transform: translateX(0); }
+        
+        /* TABS Styling */
+        .kid-tab {
+            padding: 12px 24px; font-family: 'Fredoka', sans-serif; font-weight: bold; font-size: 1.1rem;
+            border-radius: 15px 15px 0 0; background: #e5e7eb; color: #6b7280;
+            cursor: pointer; transition: all 0.2s; border-bottom: 4px solid transparent;
+        }
+        .kid-tab.active {
+            background: #fffcf5; color: #2d6a4f; border-bottom: 4px solid #e76f51; z-index: 10;
+            box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        
+        .drop-cap:first-letter {
+            float: left; font-size: 3.5rem; line-height: 3rem; padding-right: 8px; padding-top: 4px; font-family: 'Fredoka', sans-serif; color: currentColor;
+        }
+
+        /* God Cards */
+        .god-card {
+            background: white; border-radius: 1.5rem; padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-bottom: 6px solid #e5e7eb;
+            transition: transform 0.2s;
+        }
+        .god-card:hover { transform: translateY(-5px); border-bottom-color: #7b2cbf; }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #1a4a38; }
+        ::-webkit-scrollbar-thumb { background: #e9c46a; border-radius: 5px; }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <!-- HERO HEADER -->
+    <header class="text-center py-12 px-4 bg-white/90 border-b-8 border-jungle-green shadow-xl relative z-10 rounded-b-[40px] mb-8">
+        <h1 class="text-4xl md:text-6xl font-bold text-jungle-green mb-3 tracking-wide drop-shadow-sm">
+            Księga Wyprawy 🇰🇭
+        </h1>
+        <div class="flex flex-col md:flex-row justify-center items-center gap-4">
+            <p class="text-xl text-sunset-orange font-bold font-hand text-2xl rotate-1 inline-block bg-yellow-100 px-4 py-1 shadow-sm transform">
+                Dziennik Odkrywcy Lili i Brata
+            </p>
+            <button onclick="openKnowledge()" class="bg-royal-purple text-white px-6 py-2 rounded-full font-bold hover:bg-purple-800 transition shadow-lg text-sm border-2 border-white flex items-center gap-2 animate-bounce-slow">
+                <i class="fas fa-book-reader"></i> Księga Wiedzy (Bogowie i Historia)
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN GRID -->
+    <div class="max-w-5xl mx-auto px-4 pb-12 relative">
+        <div class="timeline-line hidden md:block"></div>
+        <div id="cards-container"></div>
+    </div>
+
+    <!-- ESSENTIALS SECTION (NIEZBĘDNIK) -->
+    <section class="bg-jungle-dark text-parchment py-16 relative mt-12 rounded-t-[3rem] shadow-inner">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-5xl font-header text-gold mb-4"><i class="fas fa-compass"></i> Niezbędnik Wyprawy</h2>
+                <p class="text-gray-400">Tajna baza wiedzy logistycznej, finansowej i bezpieczeństwa.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- CARD 1: KASA -->
+                <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-sm border border-white/20 hover:bg-white/20 transition">
+                    <div class="text-4xl mb-4 text-green-400"><i class="fas fa-money-bill-wave"></i></div>
+                    <h3 class="text-xl font-bold mb-2 font-header text-green-300">Pieniądze (Pułapka!)</h3>
+                    <p class="text-sm text-gray-300">Kambodża używa Dolarów (USD) i Rieli (KHR). 1$ = 4000 KHR. <br><strong class="text-red-400">WAŻNE:</strong> Banknoty USD muszą być <strong>IDEALNE</strong>. Żadnych naddarć, stempli, zagięć. Wymieńcie na "nowe serie" (duże głowy).</p>
+                </div>
+
+                <!-- CARD 2: INTERNET -->
+                <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-sm border border-white/20 hover:bg-white/20 transition">
+                    <div class="text-4xl mb-4 text-blue-400"><i class="fas fa-wifi"></i></div>
+                    <h3 class="text-xl font-bold mb-2 font-header text-blue-300">Internet & SIM</h3>
+                    <p class="text-sm text-gray-300">Kupcie kartę SIM na lotnisku.<br>Sieci: <strong>Smart</strong> (miasta) lub <strong>Metfone</strong> (prowincja).<br>Cena: ok. <strong>8-10$</strong> za 40-60GB. Zasięg LTE jest dobry.</p>
+                </div>
+
+                <!-- CARD 3: TRANSPORT -->
+                <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-sm border border-white/20 hover:bg-white/20 transition">
+                    <div class="text-4xl mb-4 text-yellow-400"><i class="fas fa-bus"></i></div>
+                    <h3 class="text-xl font-bold mb-2 font-header text-yellow-300">Busy & Vany</h3>
+                    <p class="text-sm text-gray-300">Polecane firmy: <strong>Giant Ibis</strong> (droższe, bezpieczne) lub <strong>Vireak Buntham</strong>. Bilety na 12Go.asia lub w hotelu.</p>
+                </div>
+
+                <!-- CARD 4: LOT KAMPOT -->
+                <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-sm border border-white/20 hover:bg-white/20 transition">
+                    <div class="text-4xl mb-4 text-purple-400"><i class="fas fa-plane-departure"></i></div>
+                    <h3 class="text-xl font-bold mb-2 font-header text-purple-300">Lot z Kampot?</h3>
+                    <p class="text-sm text-gray-300">Kampot <strong>NIE MA</strong> lotniska! Trzeba jechać taxi do <strong>Sihanoukville (KOS)</strong> lub Phnom Penh. <br>Nowe lotnisko Siem Reap (SAI) jest 50km od miasta!</p>
+                </div>
+
+                <!-- CARD 5: SCAMY -->
+                <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-sm border border-white/20 hover:bg-white/20 transition border-l-4 border-l-red-500">
+                    <div class="text-4xl mb-4 text-red-500"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h3 class="text-xl font-bold mb-2 font-header text-red-400">Znane Scamy</h3>
+                    <ul class="text-sm text-gray-300 list-disc pl-4">
+                        <li><strong>Mleko:</strong> Biedna mama prosi o mleko, nie kasę. Zwraca je do sklepu za %.</li>
+                        <li><strong>Granica:</strong> "Opłata medyczna" - ignorować.</li>
+                        <li><strong>Tuk-tuk:</strong> "Świątynia zamknięta" - kłamstwo.</li>
+                    </ul>
+                </div>
+
+                <!-- CARD 6: ZDROWIE -->
+                <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-sm border border-white/20 hover:bg-white/20 transition">
+                    <div class="text-4xl mb-4 text-pink-400"><i class="fas fa-heartbeat"></i></div>
+                    <h3 class="text-xl font-bold mb-2 font-header text-pink-300">Zdrowie</h3>
+                    <p class="text-sm text-gray-300"><strong>Woda:</strong> Tylko butelkowana (nawet do mycia zębów).<br><strong>Lód:</strong> Tylko cylindryczny z dziurką.<br><strong>Komary:</strong> Mugga 50% / Ikarydyna.</p>
+                </div>
+
+                <!-- CARD 7: APKI -->
+                <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-sm border border-white/20 hover:bg-white/20 transition">
+                    <div class="text-4xl mb-4 text-blue-300"><i class="fas fa-mobile"></i></div>
+                    <h3 class="text-xl font-bold mb-2 font-header text-blue-200">Aplikacje</h3>
+                    <p class="text-sm text-gray-300"><strong>Grab</strong> / <strong>PassApp</strong> (tuk-tuki).<br><strong>Google Maps</strong> (offline).<br><strong>Khmer QR</strong> (płatności).</p>
+                </div>
+
+                <!-- CARD 8: SZACUNEK -->
+                <div class="bg-white/10 p-6 rounded-2xl backdrop-blur-sm border border-white/20 hover:bg-white/20 transition">
+                    <div class="text-4xl mb-4 text-gold"><i class="fas fa-praying-hands"></i></div>
+                    <h3 class="text-xl font-bold mb-2 font-header text-gold">Szacunek</h3>
+                    <p class="text-sm text-gray-300"><strong>Głowa:</strong> Święta (nie głaskać).<br><strong>Stopy:</strong> Brudne (nie wskazywać).<br><strong>Ramiona/Kolana:</strong> Zakryte w świątyniach.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- KNOWLEDGE MODAL (KSIĘGA WIEDZY - NAPRAWIONA I ROZBUDOWANA) -->
+    <div id="knowledge-modal" class="modal">
+        <div class="max-w-6xl mx-auto min-h-screen bg-parchment shadow-2xl relative animate-fadeIn">
+            <button onclick="closeKnowledge()" class="fixed top-4 right-4 z-50 bg-white text-gray-800 rounded-full w-12 h-12 flex items-center justify-center shadow-lg border-2 border-gray-200 hover:bg-red-50 text-2xl font-bold">
+                &times;
+            </button>
+
+            <!-- Content -->
+            <div class="p-8 md:p-12">
+                <h2 class="text-4xl md:text-5xl font-header text-center text-royal-purple mb-4">🧠 Wielka Księga Wiedzy</h2>
+                <p class="text-center text-gray-500 mb-12 italic">Wszystko, co Lila musi wiedzieć o Bogach i Mnichach</p>
+
+                <!-- SECTION 1: RELIGIA I MNISI (FULL WERSJA) -->
+                <div class="mb-16 bg-white p-8 rounded-[2.5rem] shadow-xl border-l-8 border-orange-500 relative overflow-hidden">
+                    <h3 class="text-3xl font-bold text-orange-600 mb-6 font-header border-b-2 border-orange-200 inline-block pb-2">🧘‍♂️ Sekretne Życie Mnichów</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
+                        <div>
+                            <h4 class="font-bold text-xl text-gray-800 mb-3 font-header">Kim są Mnisi?</h4>
+                            <p class="text-gray-600 leading-relaxed mb-4">Mnisi to "nauczyciele dobroci". Można ich poznać po jaskrawych, pomarańczowych szatach. Golą głowy, aby nie tracić czasu na fryzjera i skupić się na nauce i pomaganiu innym.</p>
+                            <div class="bg-orange-100 p-4 rounded-xl border border-orange-300">
+                                <strong class="text-orange-800">🤔 Dlaczego nie jedzą po 12:00?</strong>
+                                <p class="text-sm text-gray-700 mt-1">Mnisi ćwiczą silną wolę. Po godzinie 12:00 w południe nie jedzą żadnych stałych posiłków aż do rana! Dzięki temu nie myślą o jedzeniu, nie robią się senni i mogą lepiej medytować. Piją tylko wodę, herbatę lub soki.</p>
+                            </div>
+                             <div class="bg-orange-100 p-4 rounded-xl border border-orange-300 mt-4">
+                                <strong class="text-orange-800">🍚 Czym jest Alms Round?</strong>
+                                <p class="text-sm text-gray-700 mt-1">To "Zbiórka Darów". Codziennie o 6:00 rano mnisi wychodzą na ulicę boso, gęsiego, z miseczkami. Ludzie dają im ryż i owoce. Mnisi ćwiczą pokorę (są zależni od innych), a ludzie robią dobry uczynek (karmę).</p>
+                            </div>
+                        </div>
+                        <div class="bg-orange-50 p-6 rounded-2xl border border-orange-200">
+                            <h4 class="font-bold text-lg text-orange-800 mb-3 font-header"><i class="far fa-clock mr-2"></i> Dzień z życia Mnicha</h4>
+                            <ul class="space-y-3 text-sm text-gray-700">
+                                <li class="flex items-start"><span class="font-bold mr-2 text-orange-600">04:00</span> Pobudka! Gdy ty jeszcze smacznie śpisz, oni już medytują w ciszy.</li>
+                                <li class="flex items-start"><span class="font-bold mr-2 text-orange-600">06:00</span> <strong>Alms Round:</strong> Wyjście po jedzenie na miasto.</li>
+                                <li class="flex items-start"><span class="font-bold mr-2 text-orange-600">08:00</span> Śniadanie i modlitwy w świątyni.</li>
+                                <li class="flex items-start"><span class="font-bold mr-2 text-orange-600">11:00</span> <strong>Ostatni Posiłek:</strong> Jedzą duży obiad przed południem.</li>
+                                <li class="flex items-start"><span class="font-bold mr-2 text-orange-600">12:00</span> <strong>KONIEC JEDZENIA!</strong> Od teraz aż do rana mnisi nie jedzą.</li>
+                                <li class="flex items-start"><span class="font-bold mr-2 text-orange-600">13:00</span> Nauka: Czytanie starych ksiąg i nauka języków.</li>
+                                <li class="flex items-start"><span class="font-bold mr-2 text-orange-600">18:00</span> Wieczorne śpiewy (Mantry) i medytacja.</li>
+                                <li class="flex items-start"><span class="font-bold mr-2 text-orange-600">21:00</span> Czas spać. Dobranoc!</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: RELIGIE I BOGOWIE (NAPRAWIONE) -->
+                <div class="mb-16">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-4 font-header border-b-4 border-royal-purple inline-block pb-2">🧞‍♂️ Atlas Bogów i Potworów</h3>
+                    
+                    <div class="bg-purple-50 p-6 rounded-xl border border-purple-200 mb-8">
+                        <h4 class="font-bold text-purple-800 mb-2 font-header text-xl">🤔 Jak odróżnić religie?</h4>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <strong class="text-purple-900 block mb-1">HINDUIZM (Stara Wiara)</strong>
+                                <p class="text-sm text-gray-700">To religia "Superbohaterów". Bogowie mają wiele rąk, głów i jeżdżą na zwierzętach. Jest dużo akcji, bitew i magii. Świątynia Angkor Wat była zbudowana dla nich.</p>
+                            </div>
+                            <div>
+                                <strong class="text-orange-600 block mb-1">BUDDYZM (Nowa Wiara)</strong>
+                                <p class="text-sm text-gray-700">To religia "Spokoju". Najważniejszy jest Budda (Nauczyciel). Zazwyczaj siedzi po turecku i się uśmiecha. Uczy, jak być dobrym i spokojnym.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BUDDA -->
+                     <div class="bg-yellow-50 p-6 rounded-xl border border-yellow-200 mb-8">
+                        <h4 class="font-bold text-yellow-800 mb-2 font-header text-xl">🧘‍♂️ Kim był BUDDA?</h4>
+                        <p class="text-sm text-gray-700 mb-2">Budda nie jest Bogiem, który stwarza świat. Był człowiekiem! Urodził się jako książę <strong>Siddharta</strong>. Miał pałac, słonie i złoto, ale uciekł z domu, żeby dowiedzieć się, dlaczego ludzie są smutni. Zrozumiał, że trzeba być dobrym i nie chcieć za dużo zabawek. Wtedy stał się "Oświeconym" (Buddą).</p>
+                        <p class="text-sm text-gray-700"><strong>Moc modlitwy:</strong> Ludzie proszą go o spokój w sercu i mądrość.</p>
+                    </div>
+
+                    <h4 class="font-bold text-gray-800 mb-4 font-header text-xl pl-2">⚡ Bogowie Hinduskiej Rodziny ⚡</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                        <!-- WISZNU -->
+                        <div class="god-card">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-2xl">🛡️</div>
+                                <div><h4 class="font-bold text-xl text-blue-800">Wisznu (Opiekun)</h4><p class="text-xs text-gray-500 uppercase font-bold">To dla niego jest Angkor Wat!</p></div>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2"><strong>👀 Wygląd:</strong> 4 ręce. Trzyma w nich: Dysk (broń), Muszlę (trąbka), Maczugę i Lotos. Często ma niebieską skórę.</p>
+                            <p class="text-sm text-gray-600 mb-2"><strong>🦅 Pojazd:</strong> Lata na plecach Garudy (człowieka-ptaka).</p>
+                            <p class="text-sm text-gray-600"><strong>💪 Moc:</strong> Utrzymuje świat w porządku. Zstępuje na ziemię jako "Awatar".</p>
+                        </div>
+
+                        <!-- SZIWA -->
+                        <div class="god-card">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center text-2xl">🔱</div>
+                                <div><h4 class="font-bold text-xl text-red-800">Sziwa (Niszczyciel)</h4><p class="text-xs text-gray-500 uppercase font-bold">Dobry niszczyciel</p></div>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2"><strong>👀 Wygląd:</strong> Ma trzecie oko na czole (strzela laserem!), trójząb w ręku i węża wokół szyi.</p>
+                            <p class="text-sm text-gray-600 mb-2"><strong>🐮 Pojazd:</strong> Jeździ na byku o imieniu Nandi.</p>
+                            <p class="text-sm text-gray-600"><strong>👨‍👩‍👦 Rodzina:</strong> Tata Ganeszy. Mąż Parwati.</p>
+                        </div>
+
+                        <!-- GANESZA -->
+                        <div class="god-card">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center text-2xl">🐘</div>
+                                <div><h4 class="font-bold text-xl text-pink-800">Ganesza (Słonik)</h4><p class="text-xs text-gray-500 uppercase font-bold">Ulubieniec Dzieci</p></div>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2"><strong>👀 Wygląd:</strong> Człowiek z głową SŁONIA! Duży brzuszek (kocha słodycze).</p>
+                            <p class="text-sm text-gray-600 mb-2"><strong>🐭 Pojazd:</strong> Jeździ na... malutkiej myszce! (Serio!).</p>
+                            <p class="text-sm text-gray-600"><strong>💪 Moc:</strong> Usuwa przeszkody. Dzieci modlą się do niego o 6 w szkole!</p>
+                        </div>
+
+                        <!-- BRAHMA -->
+                        <div class="god-card">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center text-2xl">👀</div>
+                                <div><h4 class="font-bold text-xl text-yellow-800">Brahma (Inżynier)</h4><p class="text-xs text-gray-500 uppercase font-bold">Stworzył Świat</p></div>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2"><strong>👀 Wygląd:</strong> 4 głowy (patrzy w każdą stronę świata) i 4 ręce.</p>
+                            <p class="text-sm text-gray-600 mb-2"><strong>🦢 Pojazd:</strong> Wielka gęś.</p>
+                            <p class="text-sm text-gray-600"><strong>⚠️ Ciekawostka:</strong> Zrobił swoje i poszedł na emeryturę.</p>
+                        </div>
+
+                        <!-- HANUMAN -->
+                        <div class="god-card">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-2xl">🐒</div>
+                                <div><h4 class="font-bold text-xl text-green-800">Hanuman</h4><p class="text-xs text-gray-500 uppercase font-bold">Małpi Król</p></div>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2"><strong>👀 Wygląd:</strong> Umięśniona małpa z maczugą.</p>
+                            <p class="text-sm text-gray-600 mb-2"><strong>🤝 Rola:</strong> Najlepszy przyjaciel Boga.</p>
+                            <p class="text-sm text-gray-600"><strong>💪 Moc:</strong> Umie latać, zmieniać wielkość i podnieść górę jedną ręką.</p>
+                        </div>
+
+                        <!-- GARUDA & NAGA -->
+                        <div class="god-card">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-2xl">🦅</div>
+                                <div><h4 class="font-bold text-xl text-purple-800">Garuda vs Naga</h4><p class="text-xs text-gray-500 uppercase font-bold">Odwieczni Wrogowie</p></div>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2"><strong>🦅 Garuda:</strong> Człowiek-Ptak. Siłacz. Samolot Wisznu.</p>
+                            <p class="text-sm text-gray-600"><strong>🐍 Naga:</strong> Wąż z 7 głowami (kobra). Strażnik wody i skarbów.</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- SECTION 3: TIMELINE (ROZBUDOWANA) -->
+                <div class="bg-white p-8 rounded-[2rem] shadow-xl border-4 border-dashed border-gold">
+                    <h3 class="text-2xl font-bold text-gold mb-8 font-header flex items-center"><i class="fas fa-history mr-3"></i> Oś Czasu Kambodży</h3>
+                    
+                    <div class="pl-2">
+                        <div class="history-line"><div class="history-dot"></div><h4 class="font-bold text-gray-800">Rok 802 (Początek)</h4><p class="text-sm text-gray-600">Król Dżajawarman II ogłasza się Królem-Bogiem. Powstaje Imperium.</p></div>
+                        <div class="history-line"><div class="history-dot"></div><h4 class="font-bold text-gray-800">Rok 1113 (Budowa)</h4><p class="text-sm text-gray-600">Zaczyna się budowa Angkor Wat. Tysiące ludzi i słoni pracuje przez 30 lat!</p></div>
+                        <div class="history-line"><div class="history-dot"></div><h4 class="font-bold text-gray-800">Rok 1181 (Twarze)</h4><p class="text-sm text-gray-600">Król Dżajawarman VII buduje świątynię Bayon z wielkimi twarzami.</p></div>
+                        <div class="history-line"><div class="history-dot"></div><h4 class="font-bold text-gray-800">Rok 1431 (Upadek)</h4><p class="text-sm text-gray-600">Ludzie opuszczają miasto (susza!). Wkracza Dżungla i drzewa zjadają mury.</p></div>
+                        <div class="history-line"><div class="history-dot"></div><h4 class="font-bold text-gray-800">Rok 1860 (Odkrywca)</h4><p class="text-sm text-gray-600">Francuz Henri Mouhot przedziera się przez dżunglę z maczetą i "odkrywa" Angkor dla świata.</p></div>
+                        <div class="history-line"><div class="history-dot"></div><h4 class="font-bold text-gray-800">Rok 2001 (Film)</h4><p class="text-sm text-gray-600">Angelina Jolie (Lara Croft) przyjeżdża kręcić Tomb Raider w świątyni Ta Prohm.</p></div>
+                        <div class="history-line"><div class="history-dot bg-gray-500 border-gray-300"></div><h4 class="font-bold text-gray-800">1975-1979 (Ciemne Dni)</h4><p class="text-sm text-gray-600">Wojna i Czerwoni Khmerzy. Smutny czas.</p></div>
+                        <div class="relative pl-8"><div class="history-dot bg-jungle-green border-white"></div><h4 class="font-bold text-jungle-green">ROK 2026 (TERAZ!)</h4><p class="text-sm text-gray-600 font-bold">Wielka Wyprawa Lili, Brata i Rodziców!</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN DETAIL MODAL (Cards content) -->
+    <div id="detail-modal" class="modal">
+        <div class="max-w-7xl mx-auto min-h-screen bg-parchment shadow-2xl relative animate-fadeIn flex">
+            <!-- Left: Kids Content -->
+            <div class="w-full relative pb-20 md:pb-0 transition-all duration-300" id="main-content-wrapper">
+                <button onclick="closeDetail()" class="fixed top-4 left-4 z-50 bg-white text-red-600 rounded-full w-12 h-12 flex items-center justify-center shadow-lg border-2 border-red-100 hover:bg-red-50 text-2xl font-bold transition hover:scale-110">&times;</button>
+                <button onclick="toggleParentZone()" class="fixed top-4 right-4 z-50 bg-gray-900 text-gold rounded-full px-6 h-12 flex items-center justify-center shadow-lg border-2 border-gold hover:bg-black font-bold transition gap-3 group hover:w-auto overflow-hidden">
+                    <i class="fas fa-user-secret text-xl group-hover:animate-pulse"></i>
+                    <span class="hidden md:inline font-history tracking-widest text-sm">STREFA RODZICA</span>
+                </button>
+                <div id="modal-content-area" class="min-h-screen bg-parchment"></div>
+            </div>
+
+            <!-- Right: Parent Zone (Slide-out) -->
+            <div id="parent-panel" class="parent-zone-panel p-6 md:p-12">
+                <button onclick="toggleParentZone()" class="mb-8 text-gray-400 hover:text-white flex items-center gap-2 group transition">
+                    <div class="w-8 h-8 rounded-full border border-gray-600 flex items-center justify-center group-hover:border-white"><i class="fas fa-arrow-right"></i></div> 
+                    <span class="text-sm uppercase tracking-widest">Zamknij Akta</span>
+                </button>
+                <h2 class="text-3xl font-history text-gold mb-2 border-b border-gray-700 pb-4"><i class="fas fa-file-contract mr-3 text-2xl"></i> Raport Specjalny</h2>
+                <div id="parent-content-area" class="space-y-12"></div>
+                <div class="h-20"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DANE (PEŁNE - NIC NIE SKRÓCONE) ---
+        const detailsData = {
+            'arrival': {
+                id: 'arrival',
+                icon: '✈️',
+                date: '15.02',
+                shortTitle: 'Siem Reap',
+                fullTitle: 'Przylot i Pierwsze Lody',
+                desc: 'Lądowanie w krainie upału. Chill, basen i aklimatyzacja.',
+                color: 'ocean-blue',
+                image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1920',
+                lila_tabs: {
+                    legend: { title: "📖 Legenda o Strażnikach", content: `<p class="drop-cap">D</p>awno temu dżungla przytuliła to miasto tak mocno, że zniknęło na setki lat. Ludzie zapomnieli, gdzie są złote wieże. Tylko małpy i papugi znały sekret. Mówi się, że kamienni strażnicy (Yaksha) wciąż stoją przy bramach i patrzą, czy przychodzą dobrzy ludzie. Dzisiaj my przeszliśmy przez tę bramę! Siem Reap to teraz miasto, które budzi się z długiego snu.` },
+                    explorer: { title: "🔭 Oczami Lili: Pierwsze wrażenia", intro: "Co tu jest inaczej niż w Polsce?", points: ["<strong>Tuk-Tuki:</strong> Wyglądają jak małe karoce doczepione do motorów. Hałasują i trąbią!", "<strong>Kable Spaghetti:</strong> Spójrz na słupy prądu. Kable są tak poplątane, że wyglądają jak czarny makaron!", "<strong>Gekony:</strong> Wieczorem popatrz na sufit. Zobaczysz małe jaszczurki. Wołają głośno: 'To-Kej!'", "<strong>Zapachy:</strong> Pachnie tu kadzidełkami i czymś słodkim (to owoce)."], mission: "Naucz się magicznych słów: <br>👋 <strong>Sus-dej</strong> (Cześć)<br>🙏 <strong>Akun</strong> (Dziękuję)<br>😋 <strong>Chnang</strong> (Pyszne)<br>🦁 <strong>Sok Sabay</strong> (Jak się masz?)" }
+                },
+                adult: {
+                    history: `
+                        <div class="mb-8">
+                            <h4 class="text-gold font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-gold pl-3">🏛️ Rys Historyczny & Daty</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                                <strong>802 r.:</strong> Jayavarman II ogłasza się Królem-Bogiem (Devaraja) na górze Kulen – początek Imperium.<br>
+                                <strong>1431 r.:</strong> Upadek Angkoru (zdobycie przez Tajów i susza). Dwór przenosi się na południe.<br>
+                                <strong>1860 r.:</strong> Henri Mouhot "odkrywa" Angkor dla zachodu (choć miasto nigdy nie było puste!).<br>
+                                <strong>1975-1979:</strong> Czas Czerwonych Khmerów. Miasto Siem Reap zostało całkowicie wysiedlone.<br>
+                                <strong>2026 r.:</strong> Wasz przyjazd!
+                            </p>
+                        </div>
+                        <div class="mb-8">
+                            <h4 class="text-blood-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-blood-red pl-3">⚔️ Cienie Historii: Nazwa Miasta</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Nazwa <strong>Siem Reap</strong> dosłownie oznacza "Syjam Pokonany" (Siam Defeated). To pamiątka po wielkiej bitwie z XVI wieku, w której król Ang Chan pokonał najeźdźców z Tajlandii (Syjamu). Nazwa ta jest solą w oku dla Tajów do dziś!
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="text-spicy-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-spicy-red pl-3">🌶️ Gastro & Vibe: Siem Reap w pigułce</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                <strong>Dwie twarze miasta:</strong><br>
+                                1. <strong>Pub Street:</strong> Głośna, neonowa, pełna taniego piwa (0.50$) i "zachodniej" muzyki. Warto zobaczyć jako ciekawostkę.<br>
+                                2. <strong>Okolice Wat Bo / Old Market (Psar Chas):</strong> Tu bije prawdziwe serce. Francuska architektura kolonialna, małe kawiarnie, galerie sztuki.
+                                <br><br>
+                                <strong>Tip:</strong> Spróbujcie kambodżańskiej kawy z mlekiem kondensowanym (bardzo słodka i mocna) - daje kopa na cały dzień!
+                            </p>
+                        </div>
+                    `,
+                    food: ""
+                }
+            },
+            'angkor_grand': {
+                id: 'angkor_grand',
+                icon: '🌅',
+                date: '16.02',
+                shortTitle: 'Wschód Słońca',
+                fullTitle: 'Wielka Pętla i Twarze',
+                desc: 'Angkor Wat, Bayon, Ta Prohm (Tomb Raider). Dzień pełen hitów.',
+                color: 'sunset-orange',
+                image: 'https://images.unsplash.com/photo-1600529707664-4e4c278c7728?q=80&w=1920',
+                lila_tabs: {
+                    legend: { title: "📖 Saga o Czterech Królestwach", content: `
+                        <p class="drop-cap">D</p>zisiejsza opowieść ma cztery rozdziały, bo odwiedzimy cztery magiczne krainy!</p>
+                        <p class="mt-4"><strong class="text-orange-600">Rozdział 1: Dom Słońca (Angkor Wat)</strong><br>To największy zamek, jaki kiedykolwiek zbudowano. Mieszkał tu Król, który chciał być blisko bogów. Dlatego zbudował pięć wież, które wyglądają jak pąki kwiatu lotosu. Kiedy słońce wstaje, budzi najpierw środkową wieżę, potem te boczne, a na końcu fosę pełną wody. Woda jest tu jak lustro - zamek przegląda się w niej każdego ranka!</p>
+                        <p class="mt-4"><strong class="text-orange-600">Rozdział 2: Uśmiechnięty Dziadek (Bayon)</strong><br>Potem pojedziemy do zamku, który... patrzy! Król Dżajawarman (bardzo trudne imię!) chciał wiedzieć, czy wszyscy są szczęśliwi. Zbudował więc wieże z wielkimi twarzami. Te twarze uśmiechają się tajemniczo, jakby znały najlepszy żart na świecie.</p>
+                        <p class="mt-4"><strong class="text-orange-600">Rozdział 3: Pechowa Góra (Ta Keo)</strong><br>Ta świątynia wygląda jak piramida z wielkich klocków. Ale zauważysz, że nie ma rzeźb! Dlaczego? Legenda mówi, że podczas budowy w świątynię uderzył piorun! Król uznał to za zły znak i kazał robotnikom rzucić dłuta i uciekać. Została tak do dziś - surowa i twarda.</p>
+                        <p class="mt-4"><strong class="text-orange-600">Rozdział 4: Leśny Smok (Ta Prohm)</strong><br>Tutaj rządzi natura. Wielkie drzewa (Spung) oplotły mury korzeniami. Wyglądają jak łapy smoka, który trzyma swój skarb i nie chce go oddać. To ulubione miejsce małp i papug!</p>
+                    ` },
+                    explorer: { title: "🔭 Oczami Odkrywcy: Detektyw w Świątyni", intro: "Masz dziś trudne zadania. Miej oczy szeroko otwarte!", points: [
+                        "<strong>Angkor Wat:</strong> Zobacz płaskorzeźby tancerek (Apsar). Każda ma inną fryzurę! Czy znajdziesz taką, która pokazuje zęby w uśmiechu? (Jest tylko jedna taka!).",
+                        "<strong>Bayon:</strong> Stań tak, żeby nos wielkiej kamiennej twarzy dotykał Twojego nosa (na niby!). Zróbcie śmieszne zdjęcie.",
+                        "<strong>Baphuon:</strong> To wielka zagadka. Francuzi rozebrali tę świątynię na kawałki, żeby ją naprawić, ale zgubili instrukcję (plany)! Musieli układać ją jak puzzle bez obrazka. Z tyłu świątyni ukryty jest <strong>Wielki Leżący Budda</strong> z kamieni. Trzeba się dobrze przyjrzeć, żeby go zobaczyć (głowa po lewej, nogi po prawej).",
+                        "<strong>Ta Keo:</strong> Dotknij kamienia. Jest gładki czy szorstki? To najtwardszy kamień ze wszystkich.",
+                        "<strong>Ta Prohm:</strong> Znajdź drzewo, które wygląda jakby wylewało się z dachu jak woda."
+                    ], mission: "Wielkie Polowanie na Skarby:<br>1. Znajdź <strong>Stegozaura</strong> w Ta Prohm (mała płaskorzeźba w rogu).<br>2. Policz <strong>5 twarzy</strong> w Bayon.<br>3. Zrób zdjęcie z <strong>drzewem-ośmiornicą</strong>." }
+                },
+                adult: {
+                    history: `
+                        <div class="mb-8">
+                            <h4 class="text-gold font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-gold pl-3">🏛️ Profile Świątyń (Ściąga)</h4>
+                            <div class="space-y-4 text-gray-300 text-sm">
+                                <p><strong>Angkor Wat (1113-1150):</strong> Budowniczy: Suryavarman II. Cel: Świątynia państwowa i mauzoleum (dlatego wejście jest od zachodu - strony śmierci). Symbolika: Góra Meru (dom bogów). Największa budowla sakralna świata.</p>
+                                <p><strong>Bayon (koniec XII w.):</strong> Budowniczy: Jayavarman VII. Styl: Barok khmerski (przeładowanie ozdobami). Cel: Świątynia buddyjska. Twarze to Lokesvara (Współczucie) z rysami króla.</p>
+                                <p><strong>Baphuon (XI w.):</strong> Starsza niż Angkor Wat! "Największe puzzle świata". W latach 60. rozebrana do renowacji. Plany zniszczyli Czerwoni Khmerzy. Archeolodzy składali ją ponownie przez... 16 lat!</p>
+                                <p><strong>Ta Keo (rok 1000):</strong> Pierwsza w całości z piaskowca. Niedokończona z powodu złych znaków (piorun). Dzięki temu widzimy, jak cięto bloki kamienne przed rzeźbieniem.</p>
+                                <p><strong>Ta Prohm (1186):</strong> Dedykowana matce króla (jako bogini mądrości). Celowo zostawiona z drzewami przez archeologów, by pokazać stan "odkrycia".</p>
+                            </div>
+                        </div>
+                        <div class="mb-8">
+                            <h4 class="text-royal-purple font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-royal-purple pl-3">🧘‍♂️ Symbolika Buddy (Jak czytać rzeźby?)</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-2">Lilka zapyta: "Dlaczego ten Budda leży?". Oto odpowiedź:</p>
+                            <ul class="text-gray-300 text-sm list-disc pl-4 space-y-2">
+                                <li><strong>Siedzący (medytacja):</strong> Ręce na kolanach, dłonie do góry. Symbol spokoju.</li>
+                                <li><strong>Dotykający Ziemi (Bhumisparsha):</strong> Prawa ręka dotyka ziemi. Najważniejszy moment! Budda wzywa Ziemię na świadka swojego oświecenia, gdy kusi go demon Mara.</li>
+                                <li><strong>Ochrona (Abhaya):</strong> Prawa ręka podniesiona, dłoń otwarta ("Stop"). Oznacza "Nie lękajcie się".</li>
+                                <li><strong>Leżący (Parinirvana):</strong> To nie drzemka! To moment śmierci Buddy i wejścia w ostateczną Nirwanę. Zawsze leży na prawym boku.</li>
+                            </ul>
+                        </div>
+                    `,
+                    food: `<h4 class="text-spicy-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-spicy-red pl-3">Logistyka Żywieniowa</h4><p class="text-gray-300 text-sm">W strefie Angkor są restauracje (np. koło Srah Srang), ale ceny są wyższe (ok. 7-8$ za danie). Warto mieć własne przekąski dla dzieci, bo zwiedzanie jest intensywne. Dużo wody!</p>`
+                }
+            },
+            'angkor_small': {
+                id: 'angkor_small',
+                icon: '⚔️',
+                date: '17.02',
+                shortTitle: 'Świątynia Miecza',
+                fullTitle: 'Preah Khan i Zachód Słońca',
+                desc: 'Mniej tłumów, więcej magii. Szpital na wyspie i zachód słońca.',
+                color: 'jungle-green',
+                image: 'https://images.unsplash.com/photo-1602086950290-760773d22ce7?q=80&w=1920',
+                lila_tabs: {
+                    legend: { title: "📖 Opowieść o Leczącej Wodzie i Latającym Koniu", content: `
+                        <p class="drop-cap">T</p>o dzień pełen magii. Odwiedzimy <strong>Preah Khan</strong> – Świątynię Świętego Miecza. Król zbudował ją dla swojego Taty (tak jak Ta Prohm dla Mamy). Kiedyś było to wielkie miasto pełne skarbów, tancerzy i nauczycieli. Legenda mówi, że w korytarzach wciąż słychać echo dawnych lekcji.</p>
+                        <p class="mt-4">Potem popłyniemy (w wyobraźni!) na wyspę <strong>Neak Pean</strong>. To był starożytny szpital. Ale nie taki z lekarzami w białych fartuchach. Tutaj lekarstwem była Woda! Ludzie wierzyli, że woda wypływająca z paszczy kamiennego Konia, Słonia, Lwa i Człowieka leczy każdą chorobę. Na środku wyspy zobaczysz rzeźbę <strong>Latającego Konia</strong> (Balaha). Zobacz dokładnie – on ma pasażerów uczepionych jego nóg! To ludzie, których uratował przed potworem.</p>
+                        <p class="mt-4">Na koniec zobaczymy <strong>East Mebon</strong> – świątynię, która kiedyś stała na środku prawdziwego morza (wielkiego jeziora zrobionego przez ludzi). Dziś woda zniknęła, a świątyni pilnują wielkie kamienne słonie. Są tak duże jak prawdziwe!</p>
+                    ` },
+                    explorer: { title: "🔭 Oczami Odkrywcy: Detale do znalezienia", intro: "Dziś szukamy zwierząt w kamieniu!", points: [
+                        "<strong>Preah Khan:</strong> Poszukaj dwupiętrowego budynku z okrągłymi kolumnami. Wygląda jak z Grecji, a nie z Kambodży! Nikt nie wie, do czego służył.",
+                        "<strong>Neak Pean:</strong> Znajdź głowę Konia, z której kiedyś leciała woda.",
+                        "<strong>Ta Som:</strong> Przejdź na sam koniec świątyni. Ostatnia brama jest ZJEDZONA przez drzewo. Drzewo otacza bramę jak ramka do zdjęcia. To najlepsze miejsce na fotkę!",
+                        "<strong>East Mebon:</strong> W rogach świątyni stoją słonie wyrzeźbione z jednego kawałka skały. Sprawdź, czy mają kły.",
+                        "<strong>Pre Rup:</strong> Ta świątynia wygląda jak góra z cegieł. Wejdziemy na nią oglądać zachód słońca. Uwaga, schody są bardzo strome (jak drabina)!"
+                    ], mission: "Tajne Zadanie:<br>1. Znajdź Latającego Konia z ludźmi na nogach (Neak Pean).<br>2. Przybij piątkę drzewu na bramie w Ta Som.<br>3. Policz kamienne lwy pilnujące schodów w Pre Rup." }
+                },
+                adult: {
+                    history: `
+                        <div class="mb-8">
+                            <h4 class="text-gold font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-gold pl-3">🏛️ Historia i Funkcje Świątyń</h4>
+                            <div class="space-y-4 text-gray-300 text-sm">
+                                <p><strong>Preah Khan (1191):</strong> "Święty Miecz". Zbudowana przez Jayavarmana VII na cześć ojca (Dharanindravarmana II). Była to świątynia, uniwersytet buddyjski i miasto (mieszkało tu prawie 100 tys. ludzi!).</p>
+                                <p><strong>Neak Pean:</strong> "Splecione Węże". Symbolizuje mityczne jezioro Anavatapta w Himalajach, którego wody leczą wszystkie choroby. Centralny basen reprezentuje element eteru, a cztery mniejsze – Ziemię, Wiatr, Ogień i Wodę. Pielgrzymi myli się tu, by przywrócić równowagę humorów w ciele.</p>
+                                <p><strong>Ta Som:</strong> Mała, kameralna świątynia z końca XII wieku. Znana z figowca dusiciela porastającego wschodnią gopurę (bramę).</p>
+                                <p><strong>East Mebon (953):</strong> Dedykowana Sziwie. Stała na wyspie pośrodku zbiornika East Baray (dziś wyschniętego pola ryżowego). Architektonicznie ważna – użyto tu stiuku do dekoracji cegieł.</p>
+                                <p><strong>Pre Rup (961):</strong> "Obracanie Ciała". Nazwa pochodzi od legendy o pogrzebach (kremacji), gdzie ciało zmarłego obracano w popiołach, by znaleźć monety. W rzeczywistości była to świątynia państwowa króla Rajendravarmana II.</p>
+                            </div>
+                        </div>
+                        <div class="mb-8">
+                            <h4 class="text-blood-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-blood-red pl-3">⚔️ Ciekawostka: Dlaczego schody są tak strome?</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Wchodząc na Pre Rup (i inne "góry świątynne"), zauważycie, że schody są ekstremalnie strome i wąskie. To celowy zabieg architektoniczny! Wymuszał on na wiernych wchodzenie na czworakach (w pozycji ukłonu/szacunku) i uniemożliwiał odwrócenie się plecami do bogów przy schodzeniu (trzeba schodzić bokiem lub tyłem).
+                            </p>
+                        </div>
+                    `,
+                    food: `<h4 class="text-spicy-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-spicy-red pl-3">Przekąski</h4><p class="text-gray-300 text-sm">Podczas Grand Circuit jest mniej dużych restauracji niż przy Angkor Wat. Kupujcie owoce (małe ananasy są pyszne!) i wodę od lokalnych sprzedawców przy bramach.</p>`
+                }
+            },
+            'pink_kbal': {
+                id: 'pink_kbal',
+                icon: '🌸',
+                date: '18.02',
+                shortTitle: 'Rzeka i Róż',
+                fullTitle: 'Tajemnicza Rzeka i Król Ogórek',
+                desc: 'Trekking do rzeki z rzeźbami na dnie, legenda o Ogórkowym Królu i Różowa Twierdza.',
+                color: 'pink-600',
+                image: 'https://images.unsplash.com/photo-1605615701831-29471131a318?q=80&w=1920',
+                lila_tabs: {
+                    legend: { title: "📖 Baśń o Wodzie i Ogórkach", content: `
+                        <p class="drop-cap">D</p>zisiejsza przygoda zaczyna się w głębokim lesie. Dawno temu pustelnicy weszli do rzeki na górze i wyrzeźbili na jej dnie tysiące znaków. Wierzyli, że woda, która po nich przepłynie, stanie się lekarstwem dla całego królestwa.</p>
+                        <p class="mt-4"><strong class="text-pink-600">O Królu Ogórku (Banteay Samre):</strong> Był sobie biedny rolnik, który hodował najsłodsze ogórki na świecie. Król tak je kochał, że dał rolnikowi włócznię, by chronił ogród. Pewnej nocy Król sam zakradł się do ogrodu, bo miał ochotę na ogórka... a rolnik w ciemnościach pomyślał, że to złodziej! Ups! Historia kończy się tak, że rolnik został nowym Królem!</p>
+                        <p class="mt-4"><strong class="text-pink-600">Różowy Zamek (Banteay Srei):</strong> Na koniec zobaczymy domek dla lalek zbudowany z różowego kamienia. Jest tak piękny i delikatny, że wszyscy mówią: "To musiały zbudować kobiety, bo mężczyźni mają za grube palce!".</p>
+                    ` },
+                    explorer: { title: "🔭 Oczami Odkrywcy: Dżungla i Detale", intro: "Dziś dużo natury i małych skarbów!", points: [
+                        "<strong>Rzeka Tysiąca Ling (Kbal Spean):</strong> Będziemy iść pod górę przez las (ok. 30 minut). Patrz pod nogi w wodzie! Zobaczysz kamienne guzy (Lingi) i rzeźby bogów leżących pod wodą.",
+                        "<strong>Motyle i Pająki:</strong> W tym lesie żyją wielkie, kolorowe motyle. Czasem można zobaczyć też wielką pajęczynę (ale pająki są niegroźne).",
+                        "<strong>Banteay Samre:</strong> Ta świątynia wygląda jak mały Angkor Wat, ale nie ma tu ludzi! Możemy biegać po korytarzach i szukać kamiennej trumny (która tak naprawdę była wanną!).",
+                        "<strong>Banteay Srei:</strong> Spójrz na drzwi - są tak niskie, że tata uderzy się w głowę, a Ty przejdziesz bez schylania!"
+                    ], mission: "Tajne Zadanie:<br>1. Znajdź rzeźbę żaby lub żółwia w rzece Kbal Spean.<br>2. Policz strażników-małpy w Różowej Świątyni.<br>3. Znajdź motyla większego niż Twoja dłoń!" }
+                },
+                adult: {
+                    history: `
+                        <div class="mb-8">
+                            <h4 class="text-gold font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-gold pl-3">🏛️ Profile Świątyń</h4>
+                            <div class="space-y-4 text-gray-300 text-sm">
+                                <p><strong>Kbal Spean (XI-XIII w.):</strong> To nie świątynia, a sanktuarium rzeczne. "River of a Thousand Lingas". Rzeźbienie dna rzeki miało uświęcić wodę płynącą do Angkoru. Lingi to symbole Sziwy (energia stwórcza).</p>
+                                <p><strong>Banteay Samre (poł. XII w.):</strong> Legenda o "Słodkim Ogórku" jest prawdziwa (w sensie kulturowym)! Świątynia wiązana jest z rolnikiem <em>Trasak Paem</em>, który został królem. Architektonicznie to miniatura Angkor Wat. W środku jest kamienny "sarkofag", który prawdopodobnie służył do rytuałów z wodą, a nie pogrzebów.</p>
+                                <p><strong>Banteay Srei (967 r.):</strong> "Cytadela Kobiet". Jedyna duża świątynia nie zbudowana przez króla, ale przez bramina (doradcę). Dedykowana Sziwie. Zbudowana z czerwonego piaskowca, który jest twardy jak drewno i pozwala na niesamowite detale. Uważana za "Klejnot Sztuki Khmerskiej".</p>
+                            </div>
+                        </div>
+                        <div class="mb-8">
+                            <h4 class="text-blood-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-blood-red pl-3">⚔️ Dżungla i Miny</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Ścieżka na Kbal Spean jest bezpieczna i wydeptana, ale lasy dookoła góry Kulen były bastionem Czerwonych Khmerów do późnych lat 90. Nigdy nie schodzimy z wyznaczonych szlaków w głąb lasu (ryzyko niewybuchów wciąż istnieje w dzikich rejonach).
+                            </p>
+                        </div>
+                    `,
+                    food: `<h4 class="text-spicy-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-spicy-red pl-3">Gastro przy drodze</h4><p class="text-gray-300 text-sm">To trasa "wiejska". Zatrzymamy się przy kotłach z cukrem palmowym. Można też spróbować "Bamboo Sticky Rice" (ryż w bambusie) sprzedawanego przy drodze.</p>`
+                }
+            },
+            'water_day': {
+                id: 'water_day',
+                icon: '🛶',
+                date: '19.02',
+                shortTitle: 'Woda i Wodospad',
+                fullTitle: 'Floating Village & Kulen',
+                desc: 'Domy na szczudłach i kąpiel pod świętym wodospadem.',
+                color: 'ocean-blue',
+                image: 'https://images.unsplash.com/photo-1548128362-e648f5722340?q=80&w=1920',
+                lila_tabs: {
+                    legend: { title: "📖 Jezioro, które oddycha", content: `
+                        <p class="drop-cap">C</p>zy wiesz, że jezioro, nad którym mieszkają ludzie, jest zaczarowane? Raz w roku staje się małe, a potem nagle rośnie i robi się ogromne jak morze! Dlatego ludzie nie budują domów na ziemi, bo woda by je zalała. Budują domy na bardzo długich nogach (szczudłach), które wyglądają jak nogi bociana. Kiedy wody jest mało, domy "wiszą" w powietrzu. Kiedy wody jest dużo, domy unoszą się tuż nad taflą.</p>
+                        <p class="mt-4"><strong>O Królu na Górze:</strong> Potem pojedziemy na górę Kulen. Tam, tysiąc lat temu, pewien Król wykąpał się w wodospadzie i ogłosił, że jest Bogiem. Od tego czasu woda z tej góry jest uważana za świętą. Kto się w niej wykąpie, ten będzie silny i zdrowy!</p>
+                    ` },
+                    explorer: { title: "🔭 Oczami Odkrywcy: Świat na Wodzie", intro: "Dziś wszystko jest inne!", points: [
+                        "<strong>Domy na szczudłach:</strong> Są tak wysokie (nawet 10 metrów!), że można by pod nimi zaparkować żyrafę.",
+                        "<strong>Pływająca Szkoła:</strong> Dzieci przypływają na lekcje łódkami. Nawet boisko do koszykówki pływa na wodzie!",
+                        "<strong>Różowe Banany:</strong> W drodze na górę Kulen rosną małe, czerwone banany. Smakują trochę inaczej niż żółte.",
+                        "<strong>Wielki Wodospad:</strong> Możesz wejść prosto pod spadającą wodę. Uważaj, jest ślisko i zimno, ale to super zabawa!"
+                    ], mission: "Tajne Zadanie:<br>1. Policz schody prowadzące do Leżącego Buddy na szczycie góry.<br>2. Znajdź krokodyla (w wiosce na wodzie mają małe farmy).<br>3. Pomachaj dzieciom płynącym do szkoły." }
+                },
+                adult: {
+                    history: `
+                        <div class="mb-8">
+                            <h4 class="text-gold font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-gold pl-3">🏛️ Rys Historyczny & Sacrum</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                                <strong>802 n.e. - Narodziny Imperium:</strong> Góra Phnom Kulen (wtedy <em>Mahendraparvata</em>) to miejsce święte. Tutaj Jayavarman II ogłosił niezależność od Jawy i mianował się <em>Chakravartin</em> (Królem Świata). Niedawno technologia LIDAR odkryła, że pod dżunglą na szczycie góry kryje się ogromne, zaginione miasto!
+                            </p>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                <strong>Rzeka Tonle Sap:</strong> To hydrologiczny cud świata. W porze deszczowej (przez przybór Mekongu) rzeka <strong>zmienia kierunek biegu</strong> i wtłacza wodę do jeziora, powiększając je 5-krotnie! To użyźnia pola ryżowe i zapewnia ryby (główne źródło białka w Kambodży).
+                            </p>
+                        </div>
+                        <div class="mb-8">
+                            <h4 class="text-blood-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-blood-red pl-3">⚔️ Kontekst Społeczny</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Mieszkańcy wiosek na wodzie (szczególnie Chong Kneas) to często etniczni Wietnamczycy lub bezpaństwowcy, którzy nie mają prawa do posiadania ziemi w Kambodży. Życie na wodzie to dla nich konieczność, nie wybór. Wioski są biedne, ale niezwykle zaradne.
+                            </p>
+                        </div>
+                    `,
+                    food: `<h4 class="text-spicy-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-spicy-red pl-3">Lunch przy Wodospadzie</h4><p class="text-gray-300 text-sm">Na Kulen są stanowiska piknikowe. Lokalsi jedzą tam grillowanego kurczaka z czerwoną pastą chili i kwaśnym mango. Można kupić całe zestawy.</p>`
+                }
+            },
+            'elephants': {
+                id: 'elephants',
+                icon: '🐘',
+                date: '20.02',
+                shortTitle: 'Słonie & Taniec',
+                fullTitle: 'Elephant Forest & Apsara',
+                desc: 'Karmienie słoni i wieczorny pokaz tańca księżniczek.',
+                color: 'jungle-green',
+                image: 'https://images.unsplash.com/photo-1582298758314-b8451846b416?q=80&w=1920',
+                lila_tabs: {
+                    legend: { title: "📖 O Gwiezdnej Tancerce i Smutnym Gigancie", content: `
+                        <p class="drop-cap">D</p>awno temu, kiedy budowano Angkor Wat, tysiące słoni musiało nosić ciężkie kamienie. Były bardzo zmęczone i smutne. Pewnej nocy, jedna z kamiennych tancerek (Apsar) zeszła ze ściany świątyni. Miała na sobie złotą koronę i suknię z jedwabiu. Podeszła do słonia i zaczęła tańczyć.</p>
+                        <p class="mt-4">Jej taniec był magiczny – nie używała słów, tylko dłoni. Kiedy układała palce w kształt pąka kwiatu, słoń czuł zapach lasu. Kiedy robiła gest "otwartego kwiatu", słoń czuł słońce. Tancerka obiecała słoniowi, że pewnego dnia będzie wolny. I wiesz co? Ta obietnica się spełniła! Dziś odwiedzimy te słonie w lesie. Już nie noszą kamieni, tylko jedzą banany! A wieczorem zobaczymy wnuczki tamtej tancerki, które opowiedzą nam tę historię swoimi dłońmi.</p>
+                    ` },
+                    explorer: { title: "🔭 Oczami Lili: Mowa Ciała", intro: "Zwierzęta i ludzie mówią bez słów!", points: [
+                        "<strong>Uszy Słonia:</strong> Jeśli słoń macha uszami, to znaczy, że jest mu gorąco albo jest zadowolony. To jego wachlarz!",
+                        "<strong>Trąba:</strong> Zobacz, jak zwinna jest końcówka trąby. Ma taki mały 'paluszek', którym potrafi podnieść z ziemi malutkie ziarenko.",
+                        "<strong>Palce Tancerki:</strong> Podczas wieczornego pokazu patrz na dłonie tancerek. One wyginają palce bardzo mocno do tyłu! To symbolizuje rozkwitający kwiat lotosu.",
+                        "<strong>Złote Korony:</strong> Są bardzo ciężkie, dlatego tancerki poruszają się powoli i dostojnie."
+                    ], mission: "Tajne Zadanie:<br>1. Sprawdź, czy słoń ma włosy na głowie (podpowiedź: są sztywne jak szczotka!).<br>2. Znajdź na scenie <strong>Hanumana</strong> (Białego Króla Małp) w masce.<br>3. Spróbuj wygiąć palce tak jak tancerka Apsara (trudne!)." }
+                },
+                adult: {
+                    history: `
+                        <div class="mb-8">
+                            <h4 class="text-gold font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-gold pl-3">🏛️ Królewski Balet Kambodży</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                                Taniec Apsar ("Robam Tep Apsara") to skarb narodowy wpisany na listę UNESCO. To nie jest zwykły folklor. To święty taniec dworski, który łączył króla z bogami. Tancerki ćwiczą od dzieciństwa, by uzyskać nienaturalną elastyczność palców (gesty dłoni to alfabet - opowiadają historię).
+                            </p>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                <strong>Tragedia i Odrodzenie:</strong> Za czasów Czerwonych Khmerów (1975-79), artyści byli celem numer jeden. Zamordowano ok. 90% tancerzy i muzyków. Sztuka przetrwała dzięki garstce ocalałych, którzy z pamięci odtwarzali choreografię. Każdy pokaz to dowód na to, że kultury nie da się zabić.
+                            </p>
+                        </div>
+                        <div class="mb-8">
+                            <h4 class="text-blood-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-blood-red pl-3">⚔️ Kulen Elephant Forest: Etyka</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                To miejsce to azyl dla słoni "emerytowanych" z branży turystycznej. Przez lata woziły turystów w Angkor Wat, co doprowadziło do zwyrodnień ich kręgosłupów (grzbiet słonia nie jest przystosowany do noszenia ciężarów z góry!). Tutaj żyją w semi-wolności. Wasza wizyta finansuje ich jedzenie (słoń je 150-200 kg dziennie!) i opiekę weterynaryjną.
+                            </p>
+                        </div>
+                    `,
+                    food: `<h4 class="text-spicy-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-spicy-red pl-3">Kolacja Bufetowa</h4><p class="text-gray-300 text-sm">Pokazy Apsara (np. w Amazon Angkor lub Koulen Restaurant) są połączone z wielkim bufetem. To świetna okazja, by spróbować wszystkiego po trochu: od Amoku po sałatkę z zielonego mango i khmerskie desery ryżowe.</p>`
+                }
+            },
+            'battambang_chill': {
+                id: 'battambang_chill',
+                icon: '🚌',
+                date: '21.02',
+                shortTitle: 'Battambang',
+                fullTitle: 'Podróż do Miasta Kija',
+                desc: 'Przejazd przez pola ryżowe do krainy Czarnego Olbrzyma. Czas na basen i spacer.',
+                color: 'gold',
+                image: 'https://images.unsplash.com/photo-1545628230-67440b616954?q=80&w=1920',
+                lila_tabs: {
+                    legend: { title: "📖 Legenda o Zgubionym Kiju", content: `
+                        <p class="drop-cap">D</p>awno temu, prosty rolnik o imieniu <strong>Ta Dumbong</strong> gotował ryż. Był tak głodny, że użył czarnego kija do mieszania w garnku. I stała się magia! Ryż stał się czarny, a Ta Dumbong, kiedy go zjadł, stał się silny jak tysiąc słoni!</p>
+                        <p class="mt-4">Dzięki magicznemu kijowi i swojej sile został Królem. Rządził długo, aż pewnej nocy przyśnił mu się koszmar: że pokona go młody książę na latającym koniu! Przestraszony Olbrzym chwycił swój magiczny kij i rzucił nim najmocniej jak potrafił, żeby zniszczyć wroga. Kij poleciał w niebo, przeleciał nad lasami i spadł... właśnie TUTAJ! Dlatego to miasto nazywa się <strong>Battambang</strong>, co znaczy "Miejsce, gdzie zginął kij". Do dziś wielki, czarny posąg Ta Dumbonga stoi przy wjeździe do miasta i czeka na swój kij.</p>
+                    ` },
+                    explorer: { title: "🔭 Oczami Odkrywcy: Inny Świat", intro: "Opuszczamy dżunglę, wjeżdżamy na wieś.", points: [
+                        "<strong>Morze Zieleni:</strong> Przez okno zobaczysz nieskończone pola ryżowe. To tutaj rośnie ryż dla całego kraju.",
+                        "<strong>Święte Krowy:</strong> Zobaczysz chude, białe krowy z wielkim garbem na plecach. Często chodzą środkiem drogi!",
+                        "<strong>Żółte Domy:</strong> W mieście budynki wyglądają inaczej. Są stare, żółte i mają duże okiennice. Wyglądają jak z francuskiego filmu.",
+                        "<strong>Czarny Olbrzym:</strong> Poszukaj wielkiego posągu mężczyzny siedzącego 'po turecku' z kijem na kolanach. Jest ogromny i czarny!"
+                    ], mission: "Tajne Zadanie:<br>1. Zrób sobie zdjęcie z Czarnym Olbrzymem (Ta Dumbong).<br>2. Policz 5 białych krów podczas podróży.<br>3. Znajdź 'Dom Gubernatora' (wygląda jak pałac)." }
+                },
+                adult: {
+                    history: `
+                        <div class="mb-8">
+                            <h4 class="text-gold font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-gold pl-3">🏛️ Historia: Tajskie Panowanie</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                                Battambang ma unikalny klimat, bo przez ponad 100 lat (1795-1907) należało do <strong>Sjamu (Tajlandii)</strong>. Rządził tu ród Abhaiwongse jako "panowie życia i śmierci". Miasto zostało zwrócone Kambodży dopiero przez Francuzów. Dlatego architektura to miks stylu kolonialnego (francuskiego) i tajskiego. Jest tu spokojniej, czyściej i bardziej "artystycznie" niż w reszcie kraju.
+                            </p>
+                        </div>
+                        <div class="mb-8">
+                            <h4 class="text-blood-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-blood-red pl-3">⚔️ Kult Neak Ta (Duchów)</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Pomnik <strong>Ta Dumbonga</strong> (Czarnego Olbrzyma) na rondzie to nie tylko dekoracja. To potężne sanktuarium ducha opiekuńczego miasta (Neak Ta). Zauważycie, że kierowcy trąbią przejeżdżając obok, a ludzie składają tam ofiary (banany, kadzidła, a nawet pieczone świnie!), prosząc o szczęście w podróży i biznesie.
+                            </p>
+                        </div>
+                    `,
+                    food: `<h4 class="text-spicy-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-spicy-red pl-3">Kralan (Bamboo Rice)</h4><p class="text-gray-300 text-sm">W drodze do Battambang zobaczycie stoiska z bambusowymi rurkami. To <strong>Kralan</strong> - ryż kleisty z mlekiem kokosowym i czarną fasolą, pieczony wewnątrz bambusa nad żarem. Musicie tego spróbować! Obiera się go jak banana. Jest słodki, dymny i sycący.</p>`
+                }
+            },
+            'battambang_active': {
+                id: 'battambang_active',
+                icon: '🚂',
+                date: '22.02',
+                shortTitle: 'Bambusowy Pociąg',
+                fullTitle: 'Norry i Nietoperze',
+                desc: 'Jazda na bambusowej platformie, jaskinia śmierci i miliony nietoperzy.',
+                color: 'spicy-red',
+                image: 'https://images.unsplash.com/photo-1575389668582-78d1fb78923a?q=80&w=1920',
+                lila_tabs: {
+                    legend: {
+                        title: "📖 O Pociągu, który umiał się składać",
+                        content: `
+                            <p class="drop-cap">D</p>awno temu, kiedy drogi były zepsute i pełne dziur, sprytni rolnicy wpadli na genialny pomysł. "Skoro mamy tory, ale nie mamy dużych pociągów, zróbmy własne!" - zawołali. Wzięli bambus (który jest lekki i mocny), koła od czołgów (albo starych maszyn) i silniki od kosiarek. Tak powstał <strong>Norry</strong> - latający dywan na szynach!</p>
+                            <p class="mt-4">Norry jest magiczny. Kiedy spotka na torach inny pociąg jadący z naprzeciwka... nie zderza się! Mniejszy pociąg po prostu "znika" (kierowcy rozbierają go w minutę!), przepuszcza większy i "pojawia się" znowu na torach. To jedyny pociąg na świecie, który ustępuje miejsca jak dżentelmen!</p>
+                            <p class="mt-4"><strong>Smok z Nietoperzy:</strong> Wieczorem pójdziemy pod wielką górę. Mieszka tam Król Nietoperz. O zachodzie słońca budzi swoją armię. Miliony nietoperzy wylatują z jaskini, tworząc na niebie kształt wielkiego, czarnego węża, który leci na polowanie. Ten wąż wije się po niebie przez prawie godzinę!</p>
+                        `
+                    },
+                    explorer: {
+                        title: "🔭 Oczami Odkrywcy: Szalona Jazda",
+                        intro: "Trzymaj czapkę, bo wieje!",
+                        points: [
+                            "<strong>Hałas:</strong> Silnik od kosiarki jest bardzo głośny! Pociąg robi głośne 'Tu-tuuu!'.",
+                            "<strong>Wiatr we włosach:</strong> Jedziemy całkiem szybko (nawet 40 km/h) i siedzimy na podłodze, tuż nad torami.",
+                            "<strong>Małpy Gangstery:</strong> Pod górą z nietoperzami (Phnom Sampov) mieszkają makaki. Są bardzo bezczelne! Obserwuj, jak kradną banany ze straganów (ale nie karm ich, bo mogą ugryźć).",
+                            "<strong>Zapach:</strong> Koło jaskini nietoperzy trochę śmierdzi... to ich kupa (guano). Ludzie ją zbierają, bo to świetny nawóz dla roślin!"
+                        ],
+                        mission: "Tajne Zadanie:<br>1. Policz, ile razy trzeba było rozebrać pociąg, żeby przepuścić inny.<br>2. Znajdź wielkiego złotego Buddę na szczycie góry.<br>3. Zrób zdjęcie 'węża' z nietoperzy na niebie."
+                    }
+                },
+                adult: {
+                    history: `
+                        <div class="mb-8">
+                            <h4 class="text-gold font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-gold pl-3">🚂 Geneza Norry (Bamboo Train)</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                                W latach 80. i 90., po upadku Czerwonych Khmerów, infrastruktura była zrujnowana, a drogi zaminowane. Tory kolejowe (zbudowane przez Francuzów) ocalały. Miejscowi inżynierowie-samoucy skonstruowali te platformy do przewozu ludzi, ryżu, a nawet motocykli i krów! To przykład niesamowitej khmerskiej zaradności. Dziś to głównie atrakcja turystyczna, ale z autentycznym rodowodem.
+                            </p>
+                        </div>
+                        <div class="mb-8">
+                            <h4 class="text-blood-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-blood-red pl-3">⚔️ Killing Caves (Phnom Sampov)</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                To miejsce o ogromnym kontraście. Na szczycie góry są przepiękne świątynie, ale w jej wnętrzu kryje się horror. Jaskinie służyły Czerwonym Khmerom jako miejsce kaźni. Ofiary były mordowane na krawędzi naturalnych świetlików w suficie jaskini, a ich ciała spadały w dół. Na dnie znajduje się szklana stupa z kośćmi ofiar oraz posąg Leżącego Buddy. <strong>Ostrzeżenie:</strong> Zejście do jaskiń może być drastyczne. Z Lilą lepiej zostać na górze (widoki) lub na dole przy obserwacji nietoperzy.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="text-spicy-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-spicy-red pl-3">🦇 Ekologia i Ekonomia Nietoperzy</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                To <em>Asian Wrinkle-lipped Bats</em>. Jest ich tu około 6-10 milionów. Każdej nocy zjadają tony owadów (w tym szkodników ryżu), chroniąc lokalne uprawy bez pestycydów. Ich odchody (guano) są zbierane przez lokalną społeczność i sprzedawane jako drogi, naturalny nawóz.
+                            </p>
+                        </div>
+                    `,
+                    food: `<h4 class="text-spicy-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-spicy-red pl-3">Street Food pod Górą</h4><p class="text-gray-300 text-sm">Podczas oczekiwania na nietoperze (ok. 17:30-18:00) warto kupić grillowanego kurczaka i zimne piwo/colę w budkach pod górą. To klasyczny "zachód słońca" w Battambang.</p>`
+                }
+            },
+            'pp_royal': {
+                id: 'pp_royal',
+                icon: '👑',
+                date: '23.02',
+                shortTitle: 'Stolica: Pałac',
+                fullTitle: 'Złoto, Srebro i Cienie',
+                desc: 'Pałac Królewski, Srebrna Pagoda i Targ. Dorośli: Tuol Sleng.',
+                color: 'royal-purple',
+                image: 'https://images.unsplash.com/photo-1583995892705-021c27276537?q=80&w=1920',
+                lila_tabs: {
+                    legend: { title: "📖 Tajemnica Srebrnej Podłogi", content: `
+                        <p class="drop-cap">D</p>awno temu Król postanowił zbudować najpiękniejszą świątynię dla Buddy. "Nie chcę drewna, nie chcę kamienia!" - zawołał. "Chcę, żeby podłoga lśniła jak księżyc w pełni!". Rzemieślnicy wzięli więc tysiące kawałków czystego srebra i ułożyli z nich posadzkę. Jest tak cenna, że wchodzi się tam bez butów, a większość podłogi przykryta jest dywanem, żeby się nie porysowała!</p>
+                        <p class="mt-4">W środku mieszka <strong>Szmaragdowy Budda</strong> (zrobiony z kryształu) i <strong>Złoty Budda</strong>, który jest cały w diamentach. Legenda mówi, że w nocy, kiedy strażnicy zasną, posągi rozmawiają ze sobą o tym, jak pilnować królestwa.</p>
+                        <p class="mt-4"><strong>Małpia Armia:</strong> Na murze dookoła świątyni namalowany jest wielki komiks! Opowiada o generale małp - Hanumanie, który budował most z kamieni na morzu, żeby uratować księżniczkę. Zobaczysz tam małpy walczące ze smokami!</p>
+                    ` },
+                    explorer: { title: "🔭 Oczami Odkrywcy: Królewskie Skarby", intro: "Dziś jesteśmy gośćmi u Króla.", points: [
+                        "<strong>Dachy-Smoki:</strong> Spójrz w górę na dachy pałacu. Ich końcówki są zakręcone i złote. To ogony węży Naga, które chronią Pałac z powietrza przed złymi duchami.",
+                        "<strong>Srebrne Kafelki:</strong> W Srebrnej Pagodzie, przy wejściu, dywan jest odsłonięty. Spójrz w dół - zobaczysz prawdziwe srebro! Czy widzisz w nim swoje odbicie?",
+                        "<strong>Diamenty:</strong> Złoty Budda w środku ma na sobie ponad 2000 diamentów. Największy z nich jest w koronie. Spróbuj go wypatrzeć (ale nie dotykaj!).",
+                        "<strong>Wielki Żółty Pająk:</strong> Potem pojedziemy na targ (Central Market - Psar Thmei). Z góry ten budynek wygląda jak gigantyczny, żółty pająk, który wylądował w środku miasta. W środku jest wielka kopuła."
+                    ], mission: "Tajne Zadanie:<br>1. Znajdź Białą Małpę (Hanumana) na kolorowych obrazkach na murze.<br>2. Sprawdź, czy niebieska flaga na maszcie jest wciągnięta na górę (jeśli tak - Król jest w domu!).<br>3. Znajdź na targu owoc, którego nigdy wcześniej nie widziałaś." }
+                },
+                adult: {
+                    history: `
+                        <div class="mb-8">
+                            <h4 class="text-gold font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-gold pl-3">🏛️ Pałac i Srebrna Pagoda</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                                <strong>Pałac Królewski (1866):</strong> Oficjalna rezydencja Króla Sihamoniego. Zbudowany po przeniesieniu stolicy z Oudong. Architektura to ciekawy miks tradycji khmerskiej i stylu francuskiego (zwróćcie uwagę na Pawilon Napoleona III, który jest stalowy!).
+                            </p>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                <strong>Srebrna Pagoda (Wat Preah Keo):</strong> Podłoga składa się z <strong>5329 srebrnych płytek</strong>, każda waży ponad 1 kg! W centrum stoi naturalnej wielkości Złoty Budda (Maitreya) odlany z 90 kg złota i wysadzany 2086 diamentami (największy ma 25 karatów). To skarbiec narodowy, który przetrwał wojnę (Czerwoni Khmerzy go nie zniszczyli, by pokazywać "troskę o kulturę").
+                            </p>
+                        </div>
+                        <div class="mb-8">
+                            <h4 class="text-blood-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-blood-red pl-3">⚔️ S-21 (Tuol Sleng) - Tylko Dorośli</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                To dawne liceum "Chao Ponhea Yat", które w 1975 roku Czerwoni Khmerzy zamienili w "Więzienie Bezpieczeństwa 21". Przetrzymywano tu i torturowano ok. 17-20 tysięcy ludzi (intelektualistów, lekarzy, a nawet samych członków partii). Przeżyła garstka (początkowo znaleziono tylko 7 żywych osób, w tym dzieci). To miejsce dokumentacji ludobójstwa - widać zdjęcia więźniów, cele z cegieł w klasach lekcyjnych. <strong>Wstrząsające. Absolutnie nie zabierajcie tam Lili.</strong> Zróbcie zmianę warty (jeden rodzic w muzeum, drugi z dzieckiem na lodach).
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="text-spicy-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-spicy-red pl-3">🌶️ Gastro-Lab: Pająki i Bagietki</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                <strong>Tarantule (A-Ping):</strong> Na targach w Phnom Penh znajdziecie kosze ze smażonymi pająkami (wielkości dłoni). Są smażone w cukrze i czosnku. Nogi są chrupiące, odwłok miękki. Dla odważnego taty!<br><br>
+                                <strong>Num Pang:</strong> Kambodżańska odpowiedź na Banh Mi. Bagietka (spadek po Francuzach) z pasztetem, mięsem, ogórkiem i piklowaną papają. Idealny street food na szybki lunch.
+                            </p>
+                        </div>
+                    `,
+                    food: ""
+                }
+            },
+            'pp_temples': {
+                id: 'pp_temples',
+                icon: '🏙️',
+                date: '24.02',
+                shortTitle: 'Phnom Penh II',
+                fullTitle: 'Wzgórze Pani Penh',
+                desc: 'Wat Phnom i Wat Ounalom. Historia miasta, małpy i zegar z trawy.',
+                color: 'red-600',
+                image: 'https://images.unsplash.com/photo-1565264082200-b8c66e2c433c?q=80&w=1920',
+                lila_tabs: {
+                    legend: { title: "📖 O Pani, która znalazła Skarb w Rzece", content: `
+                        <p class="drop-cap">D</p>awno temu, kiedy nie było tu jeszcze wielkiego miasta, a tylko lasy i rzeka, żyła bogata i dobra wdowa o imieniu Pani Penh. Pewnego dnia, po wielkiej burzy, poszła nad rzekę Mekong. Zobaczyła wielkie drzewo koki płynące z prądem. Coś w nim błyszczało!</p>
+                        <p class="mt-4">Pani Penh zawołała sąsiadów i wyciągnęli drzewo na brzeg. W dziupli znaleźli cztery posążki Buddy z brązu i jeden kamienny posąg boga Wisznu. "To znak od nieba!" - powiedziała. Postanowiła zbudować im dom. Poprosiła ludzi, żeby usypali wysoką górkę z ziemi (po khmersku góra to "Phnom"). Na szczycie zbudowała świątynię dla znalezionych skarbów. Ludzie zaczęli budować domy dookoła tej świętej góry i tak powstało miasto "Góra Pani Penh" - czyli <strong>Phnom Penh</strong>!</p>
+                        <p class="mt-4"><strong>Świątynia Włosa z Brwi:</strong> Odwiedzimy też Wat Ounalom. Legenda mówi, że w środku, w specjalnym pudełeczku, przechowywany jest jeden włos z brwi Buddy. Ten włos świeci magicznym światłem!</p>
+                    ` },
+                    explorer: { title: "🔭 Oczami Odkrywcy: Miasto na Górce", intro: "Spacer po najważniejszym miejscu w stolicy.", points: [
+                        "<strong>Schody do Nieba:</strong> Wejście na Wat Phnom ma wysokie schody. Pilnują ich kamienne lwy i węże Naga (poręcze).",
+                        "<strong>Zegar z Trawy:</strong> Przed górką, na trawniku, jest gigantyczny zegar. Tarcza jest zrobiona z trawy i kwiatów, ale wskazówki są metalowe i naprawdę chodzą! Sprawdź, która jest godzina.",
+                        "<strong>Pani Penh:</strong> W małej świątyni obok dużej stupy stoi posąg Pani Penh. Wygląda jak miła babcia. Ludzie przynoszą jej banany i kwiaty, żeby podziękować za założenie miasta.",
+                        "<strong>Małpi Gaj:</strong> Na drzewach dookoła górki często skaczą małpy. Uważaj na czapkę!"
+                    ], mission: "Tajne Zadanie:<br>1. Policz kamienne lwy pilnujące schodów (jest ich dużo!).<br>2. Sprawdź na Trawiastym Zegarze, czy już pora na lody.<br>3. Znajdź posąg Pani Penh i ukłoń się jej (to ta pani, co założyła miasto)." }
+                },
+                adult: {
+                    history: `
+                        <div class="mb-8">
+                            <h4 class="text-gold font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-gold pl-3">🏛️ Wat Phnom (1372) - Serce Miasta</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                                To punkt zero Phnom Penh (27 metrów n.p.m.). Legenda o Daun Penh (Babci Penh) jest uznawana za mit założycielski. Wewnątrz wielkiej stupy za viharą znajdują się prochy króla <strong>Ponhea Yata</strong> (1405-1467), który przeniósł stolicę z Angkoru do Phnom Penh w 1432 roku (uciekając przed Tajami). To miejsce symbolizuje przejście od epoki angkorskiej do nowożytnej.
+                            </p>
+                        </div>
+                        <div class="mb-8">
+                            <h4 class="text-blood-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-blood-red pl-3">⚔️ Wat Ounalom - Watykan Kambodży</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Zbudowany w 1443 roku. To siedziba Patriarchy Buddyzmu w Kambodży (odpowiednik Papieża). Nazwa "Ounalom" oznacza "urnę" (kępkę włosów między brwiami Buddy - symbol oświecenia). Wierzy się, że w stupie za głównym budynkiem znajduje się właśnie włos z brwi Buddy.
+                                <br><br>
+                                <strong>Cienie historii:</strong> Czerwoni Khmerzy w 1975 roku zdewastowali to miejsce, niszcząc bezcenną bibliotekę z 30 000 manuskryptów i wrzucając posąg Patriarchy do rzeki Mekong (został odnaleziony i posklejany po wojnie). Dziś świątynia lśni złotem, ale pamięta trudne czasy.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="text-spicy-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-spicy-red pl-3">🌶️ Gastro-Lab: Kawa i Lotos</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Pod Wat Phnom sprzedawcy oferują nasiona lotosu (wyglądają jak słuchawka prysznicowa z groszkami). Wydłubuje się "groszek" i je na surowo. Smakuje jak świeży orzech laskowy. Warto spróbować! W okolicy jest też dużo kawiarni w starym, kolonialnym stylu (np. Brown Coffee).
+                            </p>
+                        </div>
+                    `,
+                    food: ""
+                }
+            },
+            'kampot_rabbit': {
+                id: 'kampot_rabbit',
+                icon: '🐰',
+                date: '25.02',
+                shortTitle: 'Kampot & Królik',
+                fullTitle: 'Wyspa Sprytnego Królika',
+                desc: 'Wyprawa łodzią na wyspę, która wygląda jak zajączek, i wizyta w Świątyni Ciszy.',
+                color: 'jungle-green',
+                image: 'https://images.unsplash.com/photo-1590497579892-02c3c0429707?q=80&w=1920',
+                lila_tabs: {
+                    legend: { title: "📖 Bajka o Króliku, który stał się Wyspą", content: `
+                        <p class="drop-cap">W</p> Kambodży to nie lisek jest najsprytniejszy, ale Królik (po khmersku "Tonsay")! Dawno temu pewien Królik uciekał przed głodnym krokodylem. Dobiegł do morza i nie miał gdzie uciec. Wpadł na genialny pomysł!</p>
+                        <p class="mt-4">Położył się na wodzie, wystawił uszy do góry i... zamienił się w wyspę! Jego długie uszy stały się dwiema pięknymi plażami, a jego okrągły brzuszek zamienił się w zielone wzgórze porośnięte palmami kokosowymi. Krokodyl przepłynął obok i pomyślał: "To tylko wyspa" i popłynął dalej. Królik został tam na zawsze, żeby dzieci mogły się bezpiecznie bawić na jego piaszczystych uszach.</p>
+                        <p class="mt-4"><strong>Świątynia w Chmurach:</strong> Odwiedzimy też Wat Samathi. To świątynia na górze, gdzie mnisi uczą się "słuchać ciszy". Jest tam tak spokojnie, że słychać, jak motyle machają skrzydłami.</p>
+                    ` },
+                    explorer: { title: "🔭 Oczami Odkrywcy: Życie bez Prądu", intro: "Płyniemy do miejsca, gdzie czas się zatrzymał.", points: [
+                        "<strong>Terkocząca Łódka:</strong> Popłyniemy drewnianą łodzią, która ma silnik z tyłu na długim kiju. Robi głośne 'Puf-puf-puf' i chlapie wodą!",
+                        "<strong>Wyspa Robinsona:</strong> Na Wyspie Królika nie ma samochodów, nie ma hoteli z windami, a prąd jest tylko wieczorem. Ludzie żyją tu w domkach z bambusa.",
+                        "<strong>Kury na plaży:</strong> Zamiast gołębi, po plaży spacerują kury i koguty. Czasem nawet krowa przyjdzie się opalać!",
+                        "<strong>Hamakowe Królestwo:</strong> Wszędzie wiszą hamaki. To najważniejszy mebel w Kampot."
+                    ], mission: "Tajne Zadanie:<br>1. Znajdź kurę lub koguta na plaży.<br>2. Policz, ile kokosów leży pod jedną palmą.<br>3. W świątyni spróbuj siedzieć w ciszy przez 1 minutę (jak mnich)." }
+                },
+                adult: {
+                    history: `
+                        <div class="mb-8">
+                            <h4 class="text-gold font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-gold pl-3">🏛️ Historia i Kontekst</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                                <strong>Koh Tonsay (Rabbit Island):</strong> Nazwa pochodzi od kształtu wyspy (przypomina siedzącego królika). W latach 60. książę Sihanouk chciał tu stworzyć "Kambodżańską Riwierę" i ośrodek rehabilitacyjny dla przestępców (ciekawe połączenie!), którzy mieli pracować na farmach kokosowych. Wojna zniszczyła te plany. Dziś to enklawa rustykalnego turystyku - bambusowe chatki i brak prądu w ciągu dnia.
+                            </p>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                <strong>Wat Samathi Pagoda:</strong> Położona na wzgórzu w Parku Narodowym Kep. To nie jest typowa atrakcja turystyczna, lecz aktywne centrum medytacji Vipassana. "Samathi" oznacza koncentrację. Panuje tu absolutny spokój, a widoki na zatokę są spektakularne.
+                            </p>
+                        </div>
+                        <div class="mb-8">
+                            <h4 class="text-blood-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-blood-red pl-3">⚔️ Kampot: Senne Miasto</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Kampot to stolica prowincji, słynąca z francuskiej architektury kolonialnej (wiele budynków jest zniszczonych, co dodaje klimatu). Miasto jest symbolem "slow life". Ciekawostka: Wielki Durian na rondzie w centrum to symbol obfitości regionu (mimo kontrowersyjnego zapachu owocu).
+                            </p>
+                        </div>
+                    `,
+                    food: `
+                        <h4 class="text-spicy-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-spicy-red pl-3">🌶️ Gastro-Lab: Owoce Morza</h4>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Na Koh Tonsay jedzenie jest ultra-świeże. Zamówcie <strong>Grillowaną Rybę</strong> (często barrakuda lub lucjan) albo kalmary. Są łowione przez rybaków mieszkających na wyspie i grillowane na łupinach kokosa. Proste, dymne i pyszne.
+                        </p>
+                    `
+                }
+            },
+            'kampot_pepper': {
+                id: 'kampot_pepper',
+                icon: '🦀',
+                date: '26.02',
+                shortTitle: 'Pieprz i Kraby',
+                fullTitle: 'Uczta u Króla Kraba',
+                desc: 'Plantacja pieprzu, Pola Solne, Targ Krabów w Kep i Sekretne Jezioro.',
+                color: 'black',
+                image: 'https://images.unsplash.com/photo-1533633310069-7b9c0250764c?q=80&w=1920',
+                lila_tabs: {
+                    legend: { title: "📖 Legenda o Królu Krabie i Ognistych Koralikach", content: `
+                        <p class="drop-cap">D</p>awno temu Król Morza (Wielki Błękitny Krab) i Król Gór (Pan Pieprz) byli najlepszymi przyjaciółmi. Król Krab miał najpyszniejsze, słodkie mięso na świecie, ale brakowało mu smaku. Król Gór miał w swoim ogrodzie magiczne krzaki z koralikami, które parzyły w język jak małe ogniki.</p>
+                        <p class="mt-4">Postanowili połączyć siły. Król Krab wyszedł z morza (dlatego w mieście Kep stoi jego wielki pomnik!), a Król Gór zszedł z plantacji. Kiedy połączyli słodkiego kraba z ostrymi, zielonymi kuleczkami pieprzu, powstało danie tak pyszne, że nawet bogowie zeszli z nieba, żeby go spróbować! Do dziś wierzymy, że pieprz z Kampot to "czarne złoto", a sól z pól solnych to "białe srebro".</p>
+                    ` },
+                    explorer: { title: "🔭 Oczami Odkrywcy: Kolory Smaku", intro: "Dziś wąchamy, dotykamy i smakujemy!", points: [
+                        "<strong>Plantacja Pieprzu:</strong> Pieprz rośnie na wysokich słupach jak fasola! Zobaczysz kulki w różnych kolorach. Zielone (młode), czarne (suszone na słońcu), czerwone (dojrzałe i słodkie) i białe (obrane ze skórki).",
+                        "<strong>Śnieg w upale:</strong> Pojedziemy na Pola Solne. Wyglądają jakby spadł śnieg, ale to biała, czysta sól, która została po odparowaniu wody morskiej.",
+                        "<strong>Targ Krabów:</strong> Panie w kapeluszach wyciągają z morza bambusowe kosze. W środku są żywe kraby! Uważaj, mają niebieskie nogi i szczypią!",
+                        "<strong>Sekretne Jezioro:</strong> Jest ukryte między górami. Woda jest tam bardzo spokojna."
+                    ], mission: "Tajne Zadanie:<br>1. Zrób zdjęcie przy wielkim pomniku Kraba w Kep.<br>2. Spróbuj ziarenka czerwonego pieprzu (jest owocowe!).<br>3. Znajdź największą górę soli na polu." }
+                },
+                adult: {
+                    history: `
+                        <div class="mb-8">
+                            <h4 class="text-gold font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-gold pl-3">🏛️ Czarne Złoto i Francuzi</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                                Pieprz z Kampot (Kampot Pepper) to pierwszy produkt z Kambodży z certyfikatem <strong>PGI</strong> (Chronione Oznaczenie Geograficzne) – ma taki sam status jak Szampan czy Parmezan. W czasach kolonialnych był uważany za najlepszy pieprz na świecie i obowiązkowy w paryskich restauracjach.
+                            </p>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                <strong>La Plantation:</strong> Odwiedzicie prawdopodobnie tę plantację (jest w planie wycieczki). To przykład rewitalizacji regionu. Oferują darmową degustację – spróbujcie pieprzu kiszonego w soli!
+                            </p>
+                        </div>
+                        <div class="mb-8">
+                            <h4 class="text-blood-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-blood-red pl-3">⚔️ Tajemnica Sekretnego Jeziora</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Jezioro (Tomnup Mloung), które wygląda tak malowniczo, skrywa tragedię. Jest to sztuczny zbiornik (tama) zbudowany w czasach Czerwonych Khmerów przy użyciu pracy niewolniczej. Tysiące ludzi zginęło przy jego budowie z wycieńczenia. Nazwa "Sekretne" wzięła się stąd, że nikt nie wiedział, co dzieje się w dolinie. Dziś to oaza spokoju, ale warto pamiętać o jego genezie.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="text-spicy-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-spicy-red pl-3">🌶️ Gastro-Lab: Kep Crab</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                <strong>Kep Crab with Kampot Pepper:</strong> To danie ikona. Błękitne kraby są smażone z całymi kiściami <strong>świeżego, zielonego pieprzu</strong>. Ten pieprz nie jest suszony! Jest miękki, chrupiący i wybucha w ustach ziołowym smakiem (nie jest bardzo ostry). Jedzcie rękami, wysysajcie mięso i przegryzajcie zielonymi kuleczkami.
+                            </p>
+                        </div>
+                    `,
+                    food: ""
+                }
+            },
+            'koh_rong': {
+                id: 'koh_rong',
+                icon: '🏝️',
+                date: '27.02',
+                shortTitle: 'Na Wyspę!',
+                fullTitle: 'Rejs na Wyspę Smoka',
+                desc: 'Szybka łódź na rajską wyspę. Biały piasek, który skrzypi pod stopami.',
+                color: 'ocean-blue',
+                image: 'https://images.unsplash.com/photo-1570783827609-b4277c07b66a?q=80&w=1920',
+                lila_tabs: {
+                    legend: { title: "📖 Baśń o Wyspie Córki Smoka", content: `
+                        <p class="drop-cap">D</p>awno temu, Król Smoków (Naga) miał piękną córkę, która kochała słońce. Chociaż smoki żyją w głębinach, ona często wypływała na powierzchnię, by ogrzać swoje błyszczące łuski. Pewnego dnia zobaczyła rybaka naprawiającego sieć podczas burzy. Zakochała się w nim.</p>
+                        <p class="mt-4">Chciała z nim zostać na zawsze, ale wiedziała, że jej ogromne ciało może zatopić jego małą łódkę. Postanowiła więc zamienić się w wyspę, która będzie chronić rybaków przed falami. Jej grzbiet stał się zielonymi wzgórzami dżungli, a jej lśniące łuski zamieniły się w najbielszy piasek na świecie. Ten piasek jest magiczny - kiedy po nim chodzisz, wydaje śmieszne dźwięki, jakby skrzypiał lub śpiewał. To Córka Smoka śpiewa nam na powitanie!</p>
+                    ` },
+                    explorer: { title: "🔭 Oczami Odkrywcy: Śnieg w Tropikach", intro: "Zdejmujemy buty, tu chodzi się boso!", points: [
+                        "<strong>Latająca Łódź:</strong> Nasz prom (Speed Ferry) ma wielkie silniki i płynie tak szybko, że prawie unosi się nad wodą. Rozbryzguje pianę jak wieloryb!",
+                        "<strong>Śpiewający Piasek:</strong> Piasek na Koh Rong jest tak drobny jak mąka do ciasta. Kiedy po nim szurasz stopami, wydaje dźwięk 'skrzyp-skrzyp'. Sprawdź to!",
+                        "<strong>Dżungla tuż obok:</strong> Plaża to wąski pasek. Zaraz za plecami masz gęsty, zielony las. Słychać tam małpy i egzotyczne ptaki.",
+                        "<strong>Woda jak Szyba:</strong> Woda jest tak czysta, że widzisz swoje palce u stóp, nawet jak wejdziesz głęboko. Możesz zobaczyć małe rybki bez wkładania głowy pod wodę."
+                    ], mission: "Tajne Zadanie:<br>1. Zrób 'Orła' na piasku (tak jak robisz na śniegu w zimie).<br>2. Znajdź muszelkę z dziurką (można z niej zrobić naszyjnik).<br>3. Policz, ile kolorów ma woda (niebieski? zielony? turkusowy?)." }
+                },
+                adult: {
+                    history: `
+                        <div class="mb-8">
+                            <h4 class="text-gold font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-gold pl-3">🏛️ Od Piratów do Raju</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                                Jeszcze 20 lat temu Koh Rong była dziką wyspą bez żadnej infrastruktury, znaną głównie jako historyczna kryjówka piratów. Dziś to "ostatni raj", który gwałtownie się zmienia (budują się drogi i luksusowe resorty). Jesteście tu w idealnym momencie - wciąż jest dziko, ale już wygodnie.
+                            </p>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                <strong>Sihanoukville (Port):</strong> To miejsce, z którego wypływamy, to obecnie "chińskie Las Vegas" Kambodży. Wielki plac budowy, kasyna i wieżowce. Nie zatrzymujemy się tam - uciekamy prosto na prom!
+                            </p>
+                        </div>
+                        <div class="mb-8">
+                            <h4 class="text-blood-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-blood-red pl-3">⚔️ Ważne: Sandflies (Muszki)</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Na rajskich plażach bywa jeden wróg: <strong>Sandflies (Muszki piaskowe)</strong>. Są mikroskopijne, a ich ukąszenia swędzą tygodniami (gorzej niż komary!). 
+                                <br><strong>Pro Tip:</strong> Repelenty chemiczne (DEET) na nie słabo działają. Najlepsza ochrona to <strong>olejek kokosowy</strong>. Muszki są tak małe, że topią się w tłustej warstwie olejku i nie mogą ugryźć. Kupcie buteleczkę na miejscu i smarujcie nogi!
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="text-spicy-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-spicy-red pl-3">🌶️ Logistyka</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                <strong>Gotówka:</strong> Na wyspie bankomaty są rzadkością (często puste lub zepsute) i mają wysokie prowizje. Zabierzcie wystarczającą ilość gotówki (USD) z lądu.
+                                <br><strong>Prom:</strong> Podróż trwa ok 45 min. Jeśli wieje, może bujać (warto mieć aviomarin dla dzieci).
+                            </p>
+                        </div>
+                    `,
+                    food: ""
+                }
+            },
+            'chill': {
+                id: 'chill',
+                icon: '🥥',
+                date: '28.02-01.03',
+                shortTitle: 'Wielki Relaks',
+                fullTitle: 'Wyspa Śpiącego Smoka',
+                desc: 'Błogie lenistwo, kajaki i poszukiwanie Nemo. Czas wolny!',
+                color: 'gold',
+                image: 'https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=80&w=1920',
+                lila_tabs: {
+                    legend: { title: "📖 Legenda o Leniwym Smoku", content: `
+                        <p class="drop-cap">D</p>awno temu, kiedy morze było burzliwe i groźne, przyleciał tu Wielki Złoty Smok. Był bardzo zmęczony lataniem dookoła świata, więc położył się na wodzie, żeby się zdrzemnąć. Jego wielkie ciało osłoniło plażę przed falami. Zasnął tak mocno, że śpi do dziś!</p>
+                        <p class="mt-4">Dlatego woda w naszej zatoce jest spokojna i płaska jak w wannie - bo leżymy za plecami śpiącego smoka. A te świecące punkciki, które widać w wodzie w nocy (plankton)? To sny smoka! Uciekają mu z nosa w postaci magicznych, niebieskich iskierek, kiedy śni o lataniu w kosmosie.</p>
+                    ` },
+                    explorer: { title: "🔭 Oczami Odkrywcy: Gdy znudzi się leżenie", intro: "To nie jest zwykła plaża. To baza wypadowa!", points: [
+                        "<strong>Podwodne Miasto:</strong> Załóż maskę i rurkę. Pod wodą jest miasto ryb! Są kolorowe jak cukierki, w paski i kropki. Spróbuj znaleźć błazenka (rybkę Nemo).",
+                        "<strong>Kajak:</strong> Możemy wypożyczyć łódkę, którą sami napędzamy wiosłami. Wiosłowanie jest jak bycie piratem!",
+                        "<strong>Ścieżka Dżungli:</strong> Jeśli znudzi nam się piasek, pójdziemy ścieżką przez las na drugą stronę wyspy (na 'Lazy Beach'). Można tam spotkać Dzioborożce - wielkie ptaki, które mają na dziobie żółty kask!",
+                        "<strong>Świecąca Woda:</strong> Pamiętaj, żeby wejść do wody po zmroku. Machaj rękami, a woda zaświeci!"
+                    ], mission: "Tajne Zadanie:<br>1. Znajdź <strong>Kraba Pustelnika</strong> (to taki krab, który nosi cudzą muszelkę na plecach jako domek).<br>2. Zbuduj wielką fortecę z fosą, która napełni się wodą, gdy przyjdzie fala.<br>3. Policz kolory nieba, kiedy słońce idzie spać (różowy? fioletowy? pomarańczowy?)." }
+                },
+                adult: {
+                    history: `
+                        <div class="mb-8">
+                            <h4 class="text-gold font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-gold pl-3">🏛️ Historia (w pigułce)</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Koh Rong przez wieki była bazą piratów i przemytników. Dzięki temu, że była "niebezpieczna" i odizolowana, natura przetrwała tu w nienaruszonym stanie. Dziś to raj, ale deweloperzy już tu są. Cieszcie się ciszą, bo za 10 lat to może być drugie Phuket.
+                            </p>
+                        </div>
+                        <div class="mb-8">
+                            <h4 class="text-royal-purple font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-royal-purple pl-3">⚓ Co robić? (Gdy plaża się znudzi)</h4>
+                            <ul class="text-gray-300 text-sm list-disc pl-4 space-y-2">
+                                <li><strong>Boat Trip (Cały dzień):</strong> Najlepsza opcja dla rodzin. Wynajmujecie łódź (longtail boat). Płyniecie na snurkowanie, potem <strong>łowienie ryb na żyłkę</strong> (dzieci to kochają, bo ryby biorą jak szalone), a na koniec kapitan robi grilla z tych ryb na pokładzie lub dzikiej plaży.</li>
+                                <li><strong>High Point Rope Park:</strong> Park linowy w dżungli (dla odważnych). Zjazdy na tyrolkach między gigantycznymi drzewami.</li>
+                                <li><strong>Spacer na Long Set Beach:</strong> Ok. 40 minut spaceru plażą do miejsca, gdzie piasek jest najbielszy, a ludzi najmniej.</li>
+                            </ul>
+                        </div>
+                    `,
+                    food: `
+                        <h4 class="text-spicy-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-spicy-red pl-3">🌶️ Gastro-Lab: Beach BBQ</h4>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Wieczorem plaża zamienia się w jedną wielką restaurację. Wystawiają świeże barakudy, lucjany (red snapper), krewetki i kalmary na lód. Wybierasz palcem, a oni wrzucają to na grill. Do tego pieczony ziemniak i sos z limonki i pieprzu. Prosto, tanio i genialnie.
+                        </p>
+                    `
+                }
+            },
+            'return': {
+                id: 'return',
+                icon: '✈️',
+                date: '02.03-04.03',
+                shortTitle: 'Wielki Powrót',
+                fullTitle: 'Walizka Pełna Wspomnień',
+                desc: 'Ostatnie zakupy, pożegnanie z tuk-tukami i lot do domu. Czas spakować skarby!',
+                color: 'spicy-red',
+                image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1920',
+                lila_tabs: {
+                    legend: {
+                        title: "📖 O Walizce, która jadła Wspomnienia",
+                        content: `
+                            <p class="drop-cap">T</p>o już koniec naszej wielkiej przygody, ale nie smuć się! Nasza walizka jest teraz czarodziejska. Myślisz, że są w niej tylko brudne koszulki i pamiątki? O nie! Kiedy zamykaliśmy zamek, do środka wskoczył zapach kadzidełek ze świątyni. W kieszeni spodni schował się szum wodospadu Kulen. A między skarpetkami? Tam drzemie echo trąbienia słonia!</p>
+                            <p class="mt-4">Kiedy wrócimy do domu w Polsce i otworzysz walizkę, te wszystkie wspomnienia wylecą jak kolorowe motyle. Opowiesz babci o Królu Małp, a kolegom o smażonych pająkach. Kambodża zostanie z Tobą na zawsze, jak mały, ciepły płomyk w serduszku. Mówimy "Lahaul" (Do widzenia) duchom dżungli i wsiadamy do wielkiego, metalowego ptaka, który zabierze nas do domu.</p>
+                        `
+                    },
+                    explorer: {
+                        title: "🔭 Oczami Odkrywcy: Ostatni Dzień",
+                        intro: "Masz ostatnią szansę, żeby nacieszyć oczy!",
+                        points: [
+                            "<strong>Ostatni Tuk-Tuk:</strong> Poczuj wiatr we włosach po raz ostatni. Pomachaj kierowcy - on też będzie za Tobą tęsknił.",
+                            "<strong>Widok z Okna:</strong> Kiedy samolot wystartuje, spójrz w dół. Pola ryżowe wyglądają jak wielka zielona szachownica, a jezioro Tonle Sap jak lusterko.",
+                            "<strong>Chmury:</strong> Czy te chmury nad Polską będą inne niż tutaj? Tutaj wyglądają jak bita śmietana na lodach.",
+                            "<strong>Pamiątki:</strong> Sprawdź, czy Twój pluszak jest bezpieczny w plecaku. On też jest teraz podróżnikiem!"
+                        ],
+                        mission: "Wielka Misja Powrotna:<br>1. Powiedz głośno 'Akun' (Dziękuję) pani w sklepie lub hotelu.<br>2. Znajdź na lotnisku obrazek ze świątynią Angkor Wat.<br>3. Policz, ile pieczątek masz w paszporcie."
+                    }
+                },
+                adult: {
+                    history: `
+                        <div class="mb-8">
+                            <h4 class="text-gold font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-gold pl-3">🏛️ Rys Historyczny: Co wywozimy?</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                                Kończycie podróż w miejscu, gdzie historia zatoczyła koło. Od starożytnego imperium (Angkor), przez mroczne czasy wojny, aż do dzisiejszego, uśmiechniętego kraju. Wywozicie nie tylko zdjęcia, ale też zrozumienie dla kultury, która podniosła się z kolan. Pamiętajcie, że kupując rękodzieło na Old Market, wspieracie lokalne rodziny, które często wciąż odbudowują swoje życie po trudnych latach.
+                            </p>
+                        </div>
+                        <div class="mb-8">
+                            <h4 class="text-blood-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-blood-red pl-3">✅ Checklist: PAMIĄTKI (Must Have!)</h4>
+                            <ul class="text-gray-300 text-sm list-disc pl-4 space-y-2">
+                                <li><strong>Pieprz Kampot:</strong> Tylko ten z certyfikatem PGI. Najlepiej pakowany próżniowo (bezpieczniej w walizce). Czerwony (słodki) i Czarny (mocny).</li>
+                                <li><strong>Cukier Palmowy (Thnot):</strong> W kostkach lub paście. Genialny do kawy i wypieków w domu.</li>
+                                <li><strong>Krama:</strong> Tradycyjna chusta w kratę. Wybierzcie bawełnianą lub jedwabną. To symbol narodowy.</li>
+                                <li><strong>Kawa (Robusta):</strong> Kambodżańska kawa (np. marki Mondulkiri) ma czekoladowy posmak.</li>
+                                <li><strong>Suszone Mango:</strong> Kupujcie to "naturalne" (bez cukru), jest najlepsze na świecie.</li>
+                                <li><strong>Srebro:</strong> Wyroby ze srebra (np. małe puzderka w kształcie zwierząt) – typowe dla rzemiosła khmerskiego.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-spicy-red font-bold uppercase tracking-widest text-sm mb-4 border-l-4 border-spicy-red pl-3">🌶️ Gastro-Lab: Ostatnia Wieczerza</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Przed wylotem wpadnijcie na <strong>Beef Lok Lak</strong> po raz ostatni. To comfort food, który da Wam siłę na długi lot. A na lotnisku w Siem Reap (SAI - jest nowe i daleko od miasta!) ceny są wysokie, więc lepiej zjeść w mieście przed transferem. Bezpiecznej podróży!
+                            </p>
+                        </div>
+                    `,
+                    food: ""
+                }
+            }
+        };
+
+        // --- RENDER LOGIC ---
+        function renderCards() {
+            const container = document.getElementById('cards-container');
+            const keys = Object.keys(detailsData);
+            
+            keys.forEach((key, index) => {
+                const item = detailsData[key];
+                const isLeft = index % 2 === 0;
+                
+                container.innerHTML += `
+                    <div class="flex flex-col md:flex-row items-center gap-8 mb-16 relative z-10 ${isLeft ? '' : 'md:flex-row-reverse'}" onclick="openDetail('${key}')">
+                        <div class="md:w-1/2 flex ${isLeft ? 'justify-end md:pr-12' : 'justify-start md:pl-12'} w-full">
+                            <div class="bg-white p-6 md:p-8 rounded-[2rem] shadow-xl border-l-8 border-${item.color} cursor-pointer hover:scale-105 transition w-full relative overflow-hidden group card-hover">
+                                <div class="absolute -right-6 -top-6 text-8xl opacity-5 group-hover:opacity-10 transition transform rotate-12">${item.icon}</div>
+                                <span class="text-xs font-bold text-gray-500 uppercase tracking-widest bg-gray-100 px-3 py-1 rounded-full mb-3 inline-block border border-gray-200 shadow-sm">${item.date}</span>
+                                <h3 class="text-2xl md:text-3xl font-bold text-gray-800 font-header group-hover:text-${item.color} transition mb-2">${item.shortTitle}</h3>
+                                <p class="text-gray-600 text-sm md:text-base leading-relaxed">${item.desc}</p>
+                                <div class="mt-4 flex items-center gap-2 text-${item.color} font-bold text-sm uppercase tracking-wider opacity-0 group-hover:opacity-100 transition transform translate-x-[-10px] group-hover:translate-x-0">
+                                    Odkryj tajemnice <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-16 h-16 bg-${item.color} rounded-full border-4 border-white shadow-lg flex items-center justify-center text-3xl z-20 hidden md:flex animate-pulse">
+                            ${item.icon}
+                        </div>
+                        <div class="md:w-1/2"></div>
+                    </div>
+                `;
+            });
+        }
+
+        let currentId = null;
+
+        function openDetail(id) {
+            currentId = id;
+            const data = detailsData[id];
+            const modal = document.getElementById('detail-modal');
+            const content = document.getElementById('modal-content-area');
+            const parentContent = document.getElementById('parent-content-area');
+            
+            const explorerPoints = data.lila_tabs.explorer.points.map(p => 
+                `<li class="mb-3 pl-6 relative"><span class="absolute left-0 top-1 text-${data.color}">✦</span><span class="text-gray-700">${p}</span></li>`
+            ).join('');
+
+            content.innerHTML = `
+                <div class="relative h-[40vh] md:h-[50vh] w-full">
+                    <img src="${data.image}" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-parchment via-transparent to-black/40"></div>
+                    <div class="absolute bottom-0 left-0 p-6 md:p-12 w-full z-10">
+                        <span class="bg-${data.color} text-white px-5 py-2 rounded-full text-sm font-bold shadow-lg mb-4 inline-block transform hover:scale-105 transition border-2 border-white">${data.date}</span>
+                        <h2 class="text-4xl md:text-6xl font-header font-bold text-gray-900 drop-shadow-md leading-tight">${data.fullTitle}</h2>
+                    </div>
+                </div>
+                <div class="px-6 md:px-12 -mt-8 relative z-20">
+                    <div class="flex space-x-2 overflow-x-auto pb-0">
+                        <button onclick="switchTab('legend')" id="tab-btn-legend" class="kid-tab active bg-white">📖 Opowieść</button>
+                        <button onclick="switchTab('explorer')" id="tab-btn-explorer" class="kid-tab">🔭 Oczami Odkrywcy</button>
+                    </div>
+                </div>
+                <div class="p-6 md:p-12 bg-white min-h-[50vh]">
+                    <div id="tab-content-legend" class="block animate-fadeIn">
+                        <div class="bg-parchment p-8 rounded-[2rem] border-4 border-dashed border-${data.color} relative">
+                            <h3 class="text-3xl font-bold text-${data.color} mb-6 font-header">${data.lila_tabs.legend.title}</h3>
+                            <div class="text-gray-700 leading-relaxed font-body text-lg space-y-4 text-justify">${data.lila_tabs.legend.content}</div>
+                        </div>
+                    </div>
+                    <div id="tab-content-explorer" class="hidden animate-fadeIn">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4 font-header border-b-4 border-${data.color} inline-block pb-1">${data.lila_tabs.explorer.title}</h3>
+                                <p class="text-lg text-gray-600 mb-6 italic font-body">"${data.lila_tabs.explorer.intro}"</p>
+                                <ul class="text-lg leading-relaxed space-y-2 font-body">${explorerPoints}</ul>
+                            </div>
+                            <div class="bg-yellow-50 p-6 rounded-[2rem] border-2 border-yellow-300 flex flex-col justify-center items-center text-center shadow-inner">
+                                <div class="text-6xl mb-4 animate-bounce-slow">🕵️‍♀️</div>
+                                <h4 class="text-xl font-bold text-yellow-800 font-header uppercase tracking-wider mb-2">Misja dla Lili</h4>
+                                <p class="text-yellow-900 font-hand text-2xl leading-snug">${data.lila_tabs.explorer.mission}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            parentContent.innerHTML = data.adult.history + data.adult.food;
+            document.getElementById('detail-modal').classList.remove('parent-zone-active'); 
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function switchTab(tabName) {
+            document.getElementById('tab-content-legend').classList.add('hidden');
+            document.getElementById('tab-content-explorer').classList.add('hidden');
+            document.getElementById('tab-btn-legend').classList.remove('active', 'bg-white');
+            document.getElementById('tab-btn-explorer').classList.remove('active', 'bg-white');
+            document.getElementById(`tab-content-${tabName}`).classList.remove('hidden');
+            document.getElementById(`tab-btn-${tabName}`).classList.add('active', 'bg-white');
+        }
+        
+        function closeDetail() { document.getElementById('detail-modal').classList.remove('active'); document.body.style.overflow = 'auto'; }
+        function toggleParentZone() { document.getElementById('detail-modal').classList.toggle('parent-zone-active'); }
+        function openKnowledge() { document.getElementById('knowledge-modal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function closeKnowledge() { document.getElementById('knowledge-modal').classList.remove('active'); document.body.style.overflow = 'auto'; }
+        
+        renderCards();
+    </script>
+</body>
+</html>
